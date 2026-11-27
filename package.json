@@ -2,5 +2,14 @@
   "name": "theprintshops-site",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "build": "node build.js" }
+  "scripts": {
+    "build": "node build.js",
+    "bundle-upload": "esbuild src/blob-client.js --bundle --minify --format=iife --platform=browser --target=es2019 --outfile=vendor/blob-client.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
 }

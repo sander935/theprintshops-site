@@ -210,6 +210,7 @@ ${svc}
         </div>
       </div>
       <a href="${L(root,'feature/about-us/')}">About</a>
+      <a href="${L(root,'send-a-file/')}">Send a file</a>
       <a href="${L(root,'contact-us/')}">Contact</a>
       <a class="btn sm navcta" href="${L(root,'printing/custom-printing/')}">Get an estimate</a>
     </nav>
@@ -246,6 +247,7 @@ ${svc}
       <div class="fcol">
         <h4>Company</h4>
         <a href="${L(root,'feature/about-us/')}">About Us</a>
+        <a href="${L(root,'send-a-file/')}">Send a file</a>
         <a href="${L(root,'contact-us/')}">Contact</a>
         <a href="${L(root,'printing/custom-printing/')}">Get an estimate</a>
         <a href="${L(root,'terms/')}">Terms &amp; Conditions</a>
@@ -454,7 +456,7 @@ function buildHome(){
   <div class="wrap">
     <div class="grid">
       <div class="cell"><h3>A fair price</h3><p>No inflated quotes or surprise line items. Honest pricing on work that's built to last.</p></div>
-      <div class="cell"><h3>Real service</h3><p>Talk to the people running the press. We proof your job carefully before it ever prints.</p></div>
+      <div class="cell"><h3>Real service</h3><p>Talk to the people running the press. Every job is checked on press before it goes out the door.</p></div>
       <div class="cell"><h3>Local, start to finish</h3><p>Most jobs are printed and finished right here in Collingwood. For specialty work we use a network of trusted print partners, and you still deal with us from quote to pickup.</p></div>
     </div>
   </div>
@@ -485,9 +487,9 @@ ${svc}
     <p class="eyebrow">HOW IT WORKS</p>
     <h2 class="h-sec">Four steps from file to finished.</h2>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Send your file</h3><p>Email your artwork or drop by with it. Not sure it's print-ready? Send it anyway and we'll check.</p></div>
-      <div class="step"><div class="num">2</div><h3>Approve the proof</h3><p>We send a proof so you can confirm the colour, layout and copy before anything runs.</p></div>
-      <div class="step"><div class="num">3</div><h3>We print it</h3><p>Your job goes on press and through finishing, checked at each stage against your proof.</p></div>
+      <div class="step"><div class="num">1</div><h3>Check your file</h3><p>We print files exactly as supplied, so give yours a final read for spelling, dates and contact details.</p></div>
+      <div class="step"><div class="num">2</div><h3>Send it to us</h3><p>Upload it on our <a href="${L(root,'send-a-file/')}" style="color:var(--red)">Send a file</a> page, email it, or drop by with it.</p></div>
+      <div class="step"><div class="num">3</div><h3>We print it</h3><p>Your job goes on press and through finishing, and we check the print quality before it leaves. If anything looks off, we'll be in touch.</p></div>
       <div class="step"><div class="num">4</div><h3>Pick it up</h3><p>Collect it in Collingwood or arrange delivery. Reorders are quick once we have your file.</p></div>
     </div>
   </div>
@@ -707,23 +709,23 @@ const LEGAL_UPDATED = "November 2026";
 const LEGAL = {
   terms: {
     title: "Terms & Conditions",
-    desc: "The terms that apply to estimates, proofs, orders and use of the website for The Print Shop (Collingwood) Ltd.",
+    desc: "The terms that apply to estimates, artwork, orders and use of the website for The Print Shop (Collingwood) Ltd.",
     h1: "Terms &amp; Conditions",
-    lede: "How estimates, proofs and orders work at The Print Shop.",
+    lede: "How estimates, artwork and orders work at The Print Shop.",
     body: `
     <p>These terms apply to estimates, orders and use of this website. By placing an order, you agree to them. If anything here conflicts with a written quote or agreement for your job, the written quote or agreement applies.</p>
     <h2>Estimates</h2>
     <p>Estimates are based on the details you give us: quantity, size, stock, colours, finishing and artwork condition. If the job changes, or the files need more work than expected, the price may change. We'll tell you before we go ahead. Estimates are valid for 30 days unless the quote says otherwise, since paper prices change.</p>
     <p>The instant prices shown on this website are starting points for planning only. They are not a binding quote until we confirm them with you.</p>
-    <h2>Artwork and proofs</h2>
-    <p>We send a proof before printing. Please check it carefully: spelling, phone numbers, dates, layout and colours. Once you approve a proof, we print what you approved, and corrections after approval may cost extra.</p>
-    <p>Colour on screen and on a home printer won't match printed colour exactly. Small variations between proofs and the finished run, and between separate print runs, are normal in printing.</p>
+    <h2>Your artwork</h2>
+    <p>We print your files exactly as supplied. Please check them carefully before you send them: spelling, phone numbers, dates, layout and colours. You're responsible for the content and accuracy of your artwork. We check every job for print quality, and if we happen to notice a problem with a file we'll let you know, but we don't proofread artwork. Reprints to fix errors in supplied files may cost extra.</p>
+    <p>Colour on screen and on a home printer won't match printed colour exactly. Small variations between your screen and the finished run, and between separate print runs, are normal in printing.</p>
     <h2>Your content</h2>
     <p>You confirm that you own or have permission to use everything you send us, including logos, photos, text and fonts. We may decline any job we consider unlawful or inappropriate.</p>
     <h2>Quantities</h2>
     <p>Printing and finishing involve setup sheets and some waste, so delivered quantities can vary slightly from the quantity ordered. If an exact count matters for your job, tell us when you order.</p>
     <h2>Turnaround, pickup and delivery</h2>
-    <p>Turnaround times are estimates and start once we have your approved proof and any required deposit. Rush work is available on request. Finished work can be picked up at 26 Ronell Crescent, Collingwood, or delivered by arrangement.</p>
+    <p>Turnaround times are estimates and start once we have your print-ready files and any required deposit. Rush work is available on request. Finished work can be picked up at 26 Ronell Crescent, Collingwood, or delivered by arrangement.</p>
     <h2>Payment</h2>
     <p>Payment terms are set out on your quote or invoice. We may ask for a deposit on large or custom orders before production starts.</p>
     <h2>Problems with an order</h2>
@@ -747,6 +749,8 @@ const LEGAL = {
     <p>We use your information to prepare estimates, produce and deliver your order, invoice you, and answer your questions. We may contact you about your job. We won't add you to a marketing list unless you ask to be on it.</p>
     <h2>Quote requests from this website</h2>
     <p>The estimate forms on this site send your request to our shop by email. Our website is hosted by Vercel, and our email is provided by Microsoft. These providers process data on our behalf and may store it outside Canada, including in the United States, where it can be subject to local laws.</p>
+    <h2>Files you send us</h2>
+    <p>Files you upload on our Send a file page are stored privately with Vercel, in Canada, and only our shop can open them. We get an email with a download link, and the files are deleted automatically after 60 days. If we need your artwork for reprints, we keep our own copy.</p>
     <h2>Cookies and browser storage</h2>
     <p>This site doesn't set advertising or tracking cookies. To avoid showing you the estimate pop-up again and again, your browser stores a single setting (<code>tps_quote_seen</code>) that records when you last saw it. It contains no personal information and you can clear it at any time in your browser settings.</p>
     <p>Your browser also keeps a note of how you found us, such as a Google search, an ad or a link in one of our emails, for up to 90 days. If you send us an estimate request, that note is included with it so we know which of our advertising works. We don't use it to follow you on other websites. Fonts are loaded from Google Fonts, which receives your IP address when the page loads.</p>
@@ -889,7 +893,7 @@ function buildQuote(){
         <div class="field"><label for="details">Job details <span class="req">*</span></label><textarea id="details" name="details" placeholder="Tell us about the job — deadline, stock, colours, and anything else that helps." required></textarea></div>
         <button class="btn solid" type="submit">Request my estimate</button>
         <div class="form-msg" id="formMsg"></div>
-        <p style="font-size:13px;color:var(--muted);margin:16px 0 0">Have artwork ready? Email it to <a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a> after you send this.</p>
+        <p style="font-size:13px;color:var(--muted);margin:16px 0 0">Have artwork ready? <a href="${L(root,'send-a-file/')}" style="color:var(--red)">Send us your files</a> after you send this.</p>
       </form>
       <aside class="aside-quote">
         <h3>What to include</h3>
@@ -971,9 +975,173 @@ function buildQuote(){
   write("printing/custom-printing/index.html", h);
 }
 
+// ---------------------------------------------------------------- send a file
+// Customer file upload. Files go straight from the browser to the private Blob store
+// (api/upload issues the tokens); api/upload-notify then emails info@ with download links.
+const UPLOAD_EXT = ["pdf","ai","eps","ps","psd","indd","idml","inx","zip","rar","7z","sit","sitx","jpg","jpeg","png","tif","tiff","gif","bmp","heic","webp","svg","doc","docx","xls","xlsx","csv","ppt","pptx","pub","txt","rtf","odt","cdr","qxp","pages","key","numbers","afdesign","afpub","afphoto","dwg","dxf"];
+function buildSendFile(){
+  const root="../";
+  let h = head(root,"Send Us Your Files — The Print Shop (Collingwood) Ltd.","Upload your print-ready artwork to The Print Shop in Collingwood. PDF, AI, EPS, InDesign, images and more, up to 500 MB per file.",BASE+"/send-a-file/",[crumb([["Home","/"],["Send a file","/send-a-file/"]])]);
+  h += header(root);
+  h += `
+<main id="main">
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="${L(root,'')}">Home</a><span class="s">/</span>Send a file</div>
+    <h1>Send us your files.</h1>
+    <p>Upload your artwork straight to the shop. We'll get it right away and be in touch if we have any questions.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <form class="quote-form" id="sfForm" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="sf_website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <h2>Your files</h2>
+        <p class="note">Fields marked <span style="color:var(--red)">*</span> are required.</p>
+        <div class="two">
+          <div class="field"><label for="sf_name">Name <span class="req">*</span></label><input id="sf_name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="sf_company">Company</label><input id="sf_company" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="sf_email">Email <span class="req">*</span></label><input id="sf_email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="sf_phone">Phone <span class="req">*</span></label><input id="sf_phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="sf_job">What are the files for?</label><input id="sf_job" type="text" placeholder="e.g. 500 spring flyers, or your order or quote number"></div>
+        <div class="field">
+          <span class="sf-label">Files <span class="req">*</span></span>
+          <label class="sf-drop" id="sfDrop" for="sfFiles">
+            <input id="sfFiles" type="file" multiple>
+            <b>Drag files here</b> or <u>choose files</u>
+            <small>Up to 25 files, 500 MB each. PDF is best. We also take AI, EPS, PSD, InDesign (as a ZIP), JPG, PNG, TIFF, Word, Publisher and more.</small>
+          </label>
+          <ul class="sf-list" id="sfList" aria-live="polite"></ul>
+        </div>
+        <div class="field"><label for="sf_notes">Notes</label><textarea id="sf_notes" placeholder="Anything we should know: quantities, deadline, which file is which."></textarea></div>
+        <p class="sf-check">We print files exactly as supplied, so please check spelling, dates and contact details before you send.</p>
+        <button class="btn solid" type="submit" id="sfSubmit">Send my files</button>
+        <div class="form-msg" id="sfMsg"></div>
+      </form>
+      <aside class="aside-quote">
+        <h3>Getting your file print-ready</h3>
+        <ul>
+          <li><b>1</b><span>A PDF at full size works best. If your design runs to the edge, add 1/8" (3 mm) bleed.</span></li>
+          <li><b>2</b><span>Embed or outline your fonts, and use images at 300 dpi.</span></li>
+          <li><b>3</b><span>Sending an InDesign or Illustrator file? Package it as a ZIP with its fonts and images.</span></li>
+          <li><b>4</b><span>Give it one last read. We print exactly what you send.</span></li>
+        </ul>
+        <p style="margin-top:22px;color:var(--muted);font-size:16px">Small file? You can also email it to <a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a>. Questions?</p>
+        <a class="btn" href="tel:${TEL}" style="background:var(--red);border-color:var(--red);display:inline-block;margin-top:6px">Call ${PHONE}</a>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>`;
+  h += footer(root) + MODAL + NAVJS;
+  h += `
+<script src="${root}assets/blob-client.js" defer></script>
+<script>
+(function(){
+  var MAX=500*1024*1024, MAXFILES=25, BIG=25*1024*1024;
+  var OK=${JSON.stringify(UPLOAD_EXT)};
+  var form=document.getElementById('sfForm'), input=document.getElementById('sfFiles'), drop=document.getElementById('sfDrop');
+  var list=document.getElementById('sfList'), msg=document.getElementById('sfMsg'), btn=document.getElementById('sfSubmit');
+  var items=[], busy=false;
+  function v(id){return document.getElementById('sf_'+id).value.trim();}
+  function say(html){msg.innerHTML=html;msg.classList.add('show');}
+  function fmt(n){return n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';}
+  function ext(n){var i=n.lastIndexOf('.');return i<0?'':n.slice(i+1).toLowerCase();}
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function render(){
+    list.innerHTML='';
+    items.forEach(function(it,i){
+      var li=document.createElement('li');li.className='sf-item '+it.status;
+      var state=it.status==='uploading'?Math.round(it.pct)+'%':it.status==='done'?'Uploaded':it.status==='error'?'Failed':fmt(it.file.size);
+      li.innerHTML='<span class="n">'+esc(it.file.name)+'</span><span class="s">'+state+'</span>'+
+        (busy||it.status==='done'?'':'<button type="button" class="x" aria-label="Remove '+esc(it.file.name)+'">&times;</button>')+
+        '<span class="bar"><i style="width:'+(it.status==='done'?100:it.pct)+'%"></i></span>'+(it.err?'<span class="e">'+esc(it.err)+'</span>':'');
+      var x=li.querySelector('.x'); if(x) x.addEventListener('click',function(){items.splice(i,1);render();});
+      list.appendChild(li);
+    });
+  }
+  function add(fl){
+    var notes=[];
+    for(var i=0;i<fl.length;i++){
+      var f=fl[i];
+      if(items.length>=MAXFILES){notes.push('You can send up to '+MAXFILES+' files at a time.');break;}
+      if(OK.indexOf(ext(f.name))<0){notes.push(esc(f.name)+': this file type isn\\'t accepted. Try a PDF or ZIP.');continue;}
+      if(f.size>MAX){notes.push(esc(f.name)+' is over 500 MB. Please call us and we\\'ll arrange another way.');continue;}
+      if(!f.size){notes.push(esc(f.name)+' is empty.');continue;}
+      if(items.some(function(it){return it.file.name===f.name&&it.file.size===f.size;}))continue;
+      items.push({file:f,status:'ready',pct:0});
+    }
+    render();
+    if(notes.length)say(notes.join('<br>'));else msg.classList.remove('show');
+  }
+  input.addEventListener('change',function(){add(input.files);input.value='';});
+  ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();if(!busy)drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){if(!busy&&e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files);});
+  window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue='';}});
+  function sid(){var a=new Uint8Array(18);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return (b%36).toString(36);}).join('');}
+  function safe(n){var e=ext(n),b=e?n.slice(0,-(e.length+1)):n;b=b.replace(/[^A-Za-z0-9._-]+/g,'-').replace(/-+/g,'-').replace(/^[-.]+|[-.]+$/g,'').slice(0,120)||'file';return e?b+'.'+e:b;}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy)return;
+    var req=['name','email','phone'];
+    for(var i=0;i<req.length;i++){if(!v(req[i])){document.getElementById('sf_'+req[i]).focus();say('Please fill in your name, email and phone so we know who the files are from.');return;}}
+    if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(v('email'))){document.getElementById('sf_email').focus();say('Please enter a valid email address.');return;}
+    var todo=items.filter(function(it){return it.status!=='done';});
+    if(!items.length){say('Please add at least one file.');return;}
+    if(!window.tpsBlobUpload){say('The uploader is still loading. Please try again in a moment.');return;}
+    busy=true;btn.disabled=true;form.classList.add('busy');
+    var id=sid(), day=new Date().toISOString().slice(0,10), payload=JSON.stringify({sid:id,name:v('name'),email:v('email')});
+    say('Uploading… please keep this page open until it finishes.');
+    todo.forEach(function(it){it.status='queued';it.pct=0;it.err='';});render();
+    var queue=todo.slice(), running=0;
+    function next(){
+      if(!queue.length){if(!running)finish();return;}
+      var it=queue.shift();running++;it.status='uploading';render();
+      window.tpsBlobUpload('uploads/'+day+'/'+id+'/'+safe(it.file.name),it.file,{
+        access:'private',handleUploadUrl:'/api/upload/',clientPayload:payload,multipart:it.file.size>BIG,
+        onUploadProgress:function(p){it.pct=p.percentage||0;var bar=list.children[items.indexOf(it)];if(bar){bar.querySelector('i').style.width=it.pct+'%';bar.querySelector('.s').textContent=Math.round(it.pct)+'%';}}
+      }).then(function(b){it.status='done';it.pathname=b.pathname;})
+        .catch(function(err){it.status='error';it.err=/file_type/.test(String(err&&err.message))?'This file type isn\\'t accepted.':'Upload failed. Check your connection and try again.';})
+        .then(function(){running--;render();next();});
+    }
+    next();next();
+    function finish(){
+      var ok=items.filter(function(it){return it.status==='done';}), bad=items.filter(function(it){return it.status==='error';});
+      if(!ok.length){busy=false;btn.disabled=false;form.classList.remove('busy');render();
+        say('Your files didn\\'t upload. Please try again, email them to <a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a>, or call <a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>.');return;}
+      if(window.tpsLead)window.tpsLead('Send a file','');
+      fetch('/api/upload-notify/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        sid:id,name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),job:v('job'),notes:v('notes'),website:v('website'),
+        files:ok.map(function(it){return {pathname:it.pathname,name:it.file.name};}),
+        attribution:window.tpsAttribution?window.tpsAttribution():{}
+      })}).then(function(r){return r.json().catch(function(){return {};});}).then(function(j){
+        busy=false;btn.disabled=false;form.classList.remove('busy');
+        if(j&&j.ok){
+          var extra=bad.length?' '+bad.length+' file'+(bad.length>1?'s':'')+' didn\\'t upload. You can try those again below.':'';
+          items=bad;render();
+          say('<b>Thanks, we have your files.</b> '+ok.length+' file'+(ok.length>1?'s':'')+' sent to the shop. We\\'ll be in touch if we have any questions.'+extra);
+        } else {
+          render();
+          say('Your files uploaded, but we couldn\\'t notify the shop. Please call <a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a> or email <a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a> so we know to look for them.');
+        }
+      }).catch(function(){busy=false;btn.disabled=false;form.classList.remove('busy');render();
+        say('Your files uploaded, but we couldn\\'t notify the shop. Please call <a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a> so we know to look for them.');});
+    }
+  });
+})();
+</script>`;
+  h += "\n</body></html>";
+  write("send-a-file/index.html", h);
+}
+
 // ---------------------------------------------------------------- aux
 function aux(){
-  const pages=["index.html","printing/index.html","services/index.html","feature/about-us/index.html","contact-us/index.html","printing/custom-printing/index.html","terms/index.html","privacy/index.html"]
+  const pages=["index.html","printing/index.html","services/index.html","feature/about-us/index.html","contact-us/index.html","printing/custom-printing/index.html","send-a-file/index.html","terms/index.html","privacy/index.html"]
     .concat(PRODUCTS.map(p=>`printing/${p[0]}/index.html`))
     .concat(SERVICES.map(s=>`services/${s[0]}/index.html`));
   const locs=[...new Set(pages.map(p=>BASE+urlFor(p)))].sort();
@@ -982,7 +1150,7 @@ function aux(){
   sm.push("</urlset>");
   write("sitemap.xml", sm.join("\n"));
   write("robots.txt", `User-agent: *\nAllow: /\n\n# Answer engines welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-  write("llms.txt", `# The Print Shop (Collingwood) Ltd.\n\n> Local, full-service print shop in Collingwood, Ontario, serving the Georgian Bay area since 1980. Good service at a fair price.\n\n## About\nThe Print Shop (Collingwood) Ltd. is a full-service printer in Collingwood, Ontario. Family-run reputation since 1980. Most design, printing, bindery and finishing is done in the shop, with a network of trusted print partners for specialty jobs. Customers deal with one local shop from quote to pickup.\n\n## Contact\n- Phone: 705 445 2880\n- Address: 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, Canada\n- Hours: Monday to Friday, 8:00 am – 5:00 pm\n- Request a free estimate: ${BASE}/printing/custom-printing/\n\n## Areas served\n${AREAS.join(", ")}\n\n## Products\nBusiness cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels, carbonless (NCR) forms, and more. Full list: ${BASE}/printing/\n\n## Services\nBindery & finishing, graphic design, booklet binding, printing & copying. Full list: ${BASE}/services/\n\n## Why choose a local printer\nUnlike online printers shipped from away, The Print Shop offers real people who check your file, local pickup with no shipping wait, in-house design help, and more than 45 years of local experience.\n`);
+  write("llms.txt", `# The Print Shop (Collingwood) Ltd.\n\n> Local, full-service print shop in Collingwood, Ontario, serving the Georgian Bay area since 1980. Good service at a fair price.\n\n## About\nThe Print Shop (Collingwood) Ltd. is a full-service printer in Collingwood, Ontario. Family-run reputation since 1980. Most design, printing, bindery and finishing is done in the shop, with a network of trusted print partners for specialty jobs. Customers deal with one local shop from quote to pickup.\n\n## Contact\n- Phone: 705 445 2880\n- Address: 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, Canada\n- Hours: Monday to Friday, 8:00 am – 5:00 pm\n- Request a free estimate: ${BASE}/printing/custom-printing/\n- Send print files (up to 500 MB each): ${BASE}/send-a-file/\n\n## Areas served\n${AREAS.join(", ")}\n\n## Products\nBusiness cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels, carbonless (NCR) forms, and more. Full list: ${BASE}/printing/\n\n## Services\nBindery & finishing, graphic design, booklet binding, printing & copying. Full list: ${BASE}/services/\n\n## Why choose a local printer\nUnlike online printers shipped from away, The Print Shop offers real people who look after your job, local pickup with no shipping wait, in-house design help, and more than 45 years of local experience.\n`);
 }
 
 // ---------------------------------------------------------------- run
@@ -993,6 +1161,8 @@ fs.writeFileSync(path.join(OUT,"assets","style.css"), fs.readFileSync(path.join(
 // site icons (favicon, apple-touch-icon, manifest) are served from the site root
 const ICONS = path.join(__dirname,"icons");
 if (fs.existsSync(ICONS)) for (const f of fs.readdirSync(ICONS)) fs.copyFileSync(path.join(ICONS,f), path.join(OUT,f));
+// browser upload library for the Send a file page (bundled from src/ with npm run bundle-upload)
+fs.copyFileSync(path.join(__dirname,"vendor","blob-client.js"), path.join(OUT,"assets","blob-client.js"));
 // brand logos (SVG, converted from the shop's EPS files)
 const BRAND = path.join(__dirname,"brand");
 if (fs.existsSync(BRAND)) { fs.mkdirSync(path.join(OUT,"brand"),{recursive:true}); for (const f of fs.readdirSync(BRAND)) fs.copyFileSync(path.join(BRAND,f), path.join(OUT,"brand",f)); }
@@ -1004,6 +1174,7 @@ SERVICES.forEach(buildService);
 buildAbout();
 buildContact();
 buildQuote();
+buildSendFile();
 buildLegal("terms");
 buildLegal("privacy");
 build404();

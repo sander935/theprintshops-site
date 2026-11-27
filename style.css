@@ -239,7 +239,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--rule)}
 @media(max-width:480px){.foot{grid-template-columns:1fr}}
 
 /* mobile nav */
-@media(max-width:960px){
+@media(max-width:1040px){
   nav.menu{position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;display:none;max-height:80vh;overflow:auto}
   nav.menu.open{display:flex}
   .menu > a,.drop > a{padding:14px 0;border-bottom:1px solid var(--rule)}
@@ -295,3 +295,28 @@ body.qm-lock{overflow:hidden}
 /* Form spam trap (hidden from people, visible to bots) + sending state */
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .btn:disabled{opacity:.6;cursor:wait}
+
+/* send a file */
+.sf-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.sf-label .req{color:var(--red)}
+.sf-drop{display:block;text-align:center;border:2px dashed #bdb6a7;background:var(--paper);padding:30px 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.sf-drop:hover,.sf-drop.over{border-color:var(--red);background:#fff}
+.sf-drop:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.sf-drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sf-drop b{font-size:18px}
+.sf-drop u{color:var(--red);font-weight:600}
+.sf-drop small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:8px}
+.sf-list{list-style:none;margin:12px 0 0;padding:0}
+.sf-item{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);background:var(--paper);margin-top:8px;font-size:15px}
+.sf-item .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.sf-item .s{color:var(--muted);font-size:13px;white-space:nowrap}
+.sf-item .x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);padding:0 4px}
+.sf-item .x:hover{color:var(--red)}
+.sf-item .bar{grid-column:1/-1;height:4px;background:#e6e1d6;display:block}
+.sf-item .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.sf-item.done .bar i{background:#2f8f4e}
+.sf-item.done .s{color:#2f8f4e;font-weight:600}
+.sf-item.error{border-color:var(--red)}
+.sf-item .e{grid-column:1/-1;color:var(--red);font-size:13px}
+.sf-check{font-size:14px;color:var(--muted);border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:4px 0 20px}
+form.busy .field input,form.busy .field textarea{opacity:.7}

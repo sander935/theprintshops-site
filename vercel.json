@@ -83,6 +83,21 @@
       "source": "/site-map{/}?",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/send-file{/}?",
+      "destination": "/send-a-file/",
+      "permanent": true
+    },
+    {
+      "source": "/upload{/}?",
+      "destination": "/send-a-file/",
+      "permanent": true
+    },
+    {
+      "source": "/file-upload{/}?",
+      "destination": "/send-a-file/",
+      "permanent": true
     }
   ],
   "headers": [
