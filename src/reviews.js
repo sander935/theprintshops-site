@@ -78,12 +78,17 @@
     }
     var live = (data.reviews || []).filter(function (r) { return r && r.name && r.text; });
     if (!live.length) return;
+    // Drop manual entries that repeat a live review (same opening words, or same first name + initial).
+    function textKey(t) { return String(t).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40); }
+    function nameKey(n) {
+      var p = String(n).toLowerCase().replace(/[^a-z\s]/g, "").trim().split(/\s+/);
+      return p[0] + (p[1] ? p[1].charAt(0) : "");
+    }
     var seen = {};
-    live.forEach(function (r) { seen[r.name.trim().toLowerCase()] = 1; });
-    // Drop manual entries that repeat a live review by the same person.
+    live.forEach(function (r) { seen["t" + textKey(r.text)] = 1; seen["n" + nameKey(r.name)] = 1; });
     originals().forEach(function (c) {
-      var b = c.querySelector("figcaption b");
-      if (b && seen[b.textContent.trim().toLowerCase()]) c.remove();
+      var b = c.querySelector("figcaption b"), q = c.querySelector("blockquote");
+      if ((q && seen["t" + textKey(q.textContent)]) || (b && seen["n" + nameKey(b.textContent)])) c.remove();
     });
     track.insertAdjacentHTML("afterbegin", live.map(card).join(""));
     if (attr) attr.hidden = false;

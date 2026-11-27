@@ -2,5 +2,108 @@
   "_how": "Reviews for the scrolling strip at the top of the footer. Only entries with rating 5 are shown. Copy each review from the shop's Google Business Profile: name as the reviewer shows it (first name and last initial is best), rating, the review text, and optionally the month as YYYY-MM. Rebuild/redeploy to publish.",
   "googleReviewsUrl": "https://share.google/0Vn68X1k1L2ArwfiQ",
   "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJHxYPoP17KogRkQ2E64qxoZU",
-  "reviews": []
+  "reviews": [
+    {
+      "name": "Leila H.",
+      "rating": 5,
+      "month": "2026-11",
+      "text": "Great business. So professional. All of our print jobs were beautifully executed, in a timely manner. Excellent customer service. And great supporters of the local community. Highly recommend!"
+    },
+    {
+      "name": "Andrew M.",
+      "rating": 5,
+      "month": "2026-11",
+      "text": "Fantastic experience! We had bookmarks made, and they turned out great! Lisa was incredibly friendly, helpful, and a pleasure to work with throughout the process. We really appreciate the excellent customer service and kindness. Thank you again for everything! Highly recommend!"
+    },
+    {
+      "name": "Ashleigh F.",
+      "rating": 5,
+      "month": "2026-11",
+      "text": "The Print Shop provides exceptional service. Lisa is so responsive and kind. The quality of the work is amazing. Such a pleasure."
+    },
+    {
+      "name": "Lisa Z.",
+      "rating": 5,
+      "month": "2026-11",
+      "text": "I had an urgent print job pop up while running a conference at Blue Mountain. The Print Shop quickly responded and was able to get me what I needed. If you are an event planner using Blue Mountain, keep their contact handy in case you need a last minute print job!"
+    },
+    {
+      "name": "Rochelle S.",
+      "rating": 5,
+      "month": "2026-10",
+      "text": "Amazing service from the team at The Print Shop! I needed a last-minute print job, and they came through for me, getting everything done on time. I really appreciated their help and would highly recommend them!"
+    },
+    {
+      "name": "Emad G.",
+      "rating": 5,
+      "month": "2026-09",
+      "text": "Great service! They were expeditious and accommodating. An early opening hour was also advantageous to our needs. Michael was great to deal with both by email and over the phone."
+    },
+    {
+      "name": "Garth D.",
+      "rating": 5,
+      "month": "2026-08",
+      "text": "Incredible customer service from The Print Shop in Collingwood! I needed a job done quickly and, despite being short-staffed after a holiday weekend, Michael and his team pulled it off fast and expertly without cutting corners."
+    },
+    {
+      "name": "Currier family",
+      "rating": 5,
+      "month": "2026-07",
+      "text": "It was like Christmas when my box of books arrived. The box was 100% taped - no water or other substance was going to damage my books before they arrived. Plus enclosed were 2 pads of paper. Michael and his staff were very easy to work with, thorough and efficient. Thank you Michael :-)"
+    },
+    {
+      "name": "Jenn",
+      "rating": 5,
+      "month": "2026-06",
+      "text": "Great service! Quality print jobs."
+    },
+    {
+      "name": "Robert D.",
+      "rating": 5,
+      "month": "2026-06",
+      "text": "Fast, excellent service. Definitely going back!"
+    },
+    {
+      "name": "Studio Ava",
+      "rating": 5,
+      "month": "2026-06",
+      "text": "I had an amazing experience with this print shop! The team was incredibly helpful, friendly, and accommodating throughout the entire process."
+    },
+    {
+      "name": "J.S.",
+      "rating": 5,
+      "month": "2026-04",
+      "text": "I was absolutely blown away by the level of customer service from Lisa. She did an outstanding job of communicating with me to create memorial cards for our mother's celebration of life."
+    },
+    {
+      "name": "Cody L.",
+      "rating": 5,
+      "month": "2026-04",
+      "text": "Lisa and the team are absolutely incredible! Always welcomed with a genuine smile and super helpful and supportive environment. This is the ONLY place to print in the Blue Mountains!"
+    },
+    {
+      "name": "K.C.",
+      "rating": 5,
+      "month": "2026-04",
+      "text": "A friend recommended The Print Shop to me, and I’m so glad they did! Lisa was fantastic to work with and guided me through printing my first set of business cards."
+    },
+    {
+      "name": "Jeff R.",
+      "rating": 5,
+      "month": "2026-04",
+      "text": "Lisa and The Print Shop in Collingwood consistently deliver the most perfect experience for whatever I need printed. Friendly, timely, creative and helpful are just a few of their attributes. The quality of their work has also been perfect. I strongly recommend them as I’m confident you’ll be very happy."
+    },
+    {
+      "name": "Derrick C.",
+      "rating": 5,
+      "month": "2026-03",
+      "text": "We use the print shop for all of our printing needs and have always been exceedingly happy with the service and product."
+    },
+    {
+      "name": "Jeff S.",
+      "rating": 5,
+      "month": "2026-01",
+      "text": "I am writing this review to affirm that every dealing I have had with The Print Shop - Collingwood over the last seven years has been exemplary without exception."
+    }
+  ]
 }
