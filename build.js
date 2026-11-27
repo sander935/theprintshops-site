@@ -223,68 +223,63 @@ ${svc}
 
 function reviewStrip(){
   const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const card=r=>`<figure class="rv-card"><span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>${esc(String(r.text).trim())}</blockquote><figcaption>${esc(String(r.name).trim())}<span>Google review</span></figcaption></figure>`;
-  const cards=REVIEWS.map(card).join("");
-  const secs=Math.max(30,REVIEWS.length*7);
-  return `<section class="rv" aria-labelledby="rvTitle">
+  // Manual reviews from reviews.json render into the page; live Google reviews are added by /assets/reviews.js.
+  const card=r=>`<figure class="rv-card"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>${esc(String(r.text).trim())}</p></blockquote><figcaption><b>${esc(String(r.name).trim())}</b><span>Google review</span></figcaption></figure>`;
+  return `<section class="rv" id="reviews" aria-labelledby="rvTitle" data-src="/api/reviews/">
   <div class="wrap rv-head">
-    <div class="rv-title"><span class="rv-stars" aria-hidden="true">★★★★★</span><h2 id="rvTitle">5-star rated on Google</h2></div>
+    <div class="rv-title">
+      <span class="rv-stars" aria-hidden="true">★★★★★</span>
+      <h2 id="rvTitle">5-star rated on Google</h2>
+      <p class="rv-sum" hidden></p>
+    </div>
     <div class="rv-cta">
-      <a href="${esc(REVIEWS_DATA.googleReviewsUrl)}" target="_blank" rel="noopener">Read our Google reviews</a>
+      <a class="rv-link" href="${esc(REVIEWS_DATA.googleReviewsUrl)}" target="_blank" rel="noopener">Read our reviews</a>
       <a class="btn sm rv-btn" href="${esc(REVIEWS_DATA.writeReviewUrl)}" target="_blank" rel="noopener">Leave a review</a>
     </div>
-  </div>${REVIEWS.length?`
-  <div class="rv-viewport" tabindex="0" aria-label="Customer reviews, scrolling">
-    <div class="rv-track" style="--rv-secs:${secs}s">${cards}<div class="rv-dup" aria-hidden="true">${cards}</div></div>
-  </div>`:""}
+  </div>
+  <div class="rv-viewport" role="region" aria-label="Customer reviews" tabindex="0"${REVIEWS.length?"":" hidden"}>
+    <div class="rv-track">${REVIEWS.map(card).join("")}</div>
+  </div>
+  <p class="wrap rv-attr" hidden>Reviews from Google Maps</p>
 </section>`;
 }
 
 function footer(root){
-  const prod = PRODUCTS.slice(0,6).map(p=>`          <a href="${L(root,"printing/"+p[0]+"/")}">${p[1]}</a>`).join("\n");
-  const svc = SERVICES.map(s=>`          <a href="${L(root,"services/"+s[0]+"/")}">${s[1]}</a>`).join("\n");
   return `
 <footer>
 ${reviewStrip()}
   <div class="wrap">
     <div class="foot">
-      <div>
+      <div class="foot-id">
         <a class="brand" href="${L(root,'')}">
-          <img class="logo" src="${root}brand/logo-landscape.svg" width="242" height="54" alt="The Print Shop (Collingwood) Ltd.">
+          <img class="logo" src="${root}brand/logo-landscape.svg" width="242" height="54" alt="The Print Shop (Collingwood) Ltd." loading="lazy">
         </a>
-        <div class="addr">
-          26 Ronell Crescent<br>Collingwood, Ontario&nbsp; L9Y 4J7<br>
-          <a href="tel:${TEL}">${PHONE}</a><br>
-          <a href="mailto:${EMAIL}">${EMAIL}</a>
-        </div>
+        <address class="addr">
+          <span class="nw">26 Ronell Crescent,</span> <span class="nw">Collingwood, Ontario&nbsp; L9Y&nbsp;4J7</span><br>
+          <a href="tel:${TEL}">${PHONE}</a><span class="sep" aria-hidden="true">·</span><a href="mailto:${EMAIL}">${EMAIL}</a>
+        </address>
       </div>
-      <div class="fcol">
-        <h4>Products</h4>
-${prod}
-          <a href="${L(root,'printing/')}" style="color:var(--red);font-weight:700">All products</a>
-      </div>
-      <div class="fcol">
-        <h4>Services</h4>
-${svc}
-      </div>
-      <div class="fcol">
-        <h4>Company</h4>
-        <a href="${L(root,'feature/about-us/')}">About Us</a>
+      <nav class="fnav" aria-label="Footer">
+        <a href="${L(root,'printing/')}">Products</a>
+        <a href="${L(root,'services/')}">Services</a>
+        <a href="${L(root,'feature/about-us/')}">About</a>
         <a href="${L(root,'send-a-file/')}">Send a file</a>
-        <a href="${L(root,'contact-us/')}">Contact</a>
         <a href="${L(root,'printing/custom-printing/')}">Get an estimate</a>
-        <a href="${L(root,'terms/')}">Terms &amp; Conditions</a>
-        <a href="${L(root,'privacy/')}">Privacy</a>
-      </div>
+        <a href="${L(root,'contact-us/')}">Contact</a>
+      </nav>
     </div>
     <div class="legal">
-      <span>© 2026 The Print Shop (Collingwood) Ltd. — printing in Collingwood since 1980.</span>
-      <span>Good service at a fair price.</span>
-      <a class="credit" href="https://redashmedia.ca" target="_blank" rel="noopener">Created by RedAsh Media</a>
+      <span>© 2026 The Print Shop (Collingwood) Ltd. Printing in Collingwood since 1980.</span>
+      <span class="legal-links">
+        <a href="${L(root,'terms/')}">Terms</a>
+        <a href="${L(root,'privacy/')}">Privacy</a>
+        <a class="credit" href="https://redashmedia.ca" target="_blank" rel="noopener">Created by RedAsh Media</a>
+      </span>
     </div>
   </div>
   <div class="colourbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-</footer>`;
+</footer>
+<script src="/assets/reviews.js" defer></script>`;
 }
 
 const NAVJS = `
@@ -1151,6 +1146,7 @@ if (fs.existsSync(ICONS)) for (const f of fs.readdirSync(ICONS)) fs.copyFileSync
 // browser upload library for the Send a file page (bundled from src/ with npm run bundle-upload)
 fs.copyFileSync(path.join(__dirname,"vendor","blob-client.js"), path.join(OUT,"assets","blob-client.js"));
 fs.copyFileSync(path.join(__dirname,"src","upload-widget.js"), path.join(OUT,"assets","upload-widget.js"));
+fs.copyFileSync(path.join(__dirname,"src","reviews.js"), path.join(OUT,"assets","reviews.js"));
 // brand logos (SVG, converted from the shop's EPS files)
 const BRAND = path.join(__dirname,"brand");
 if (fs.existsSync(BRAND)) { fs.mkdirSync(path.join(OUT,"brand"),{recursive:true}); for (const f of fs.readdirSync(BRAND)) fs.copyFileSync(path.join(BRAND,f), path.join(OUT,"brand",f)); }
