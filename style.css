@@ -328,3 +328,28 @@ form.busy .field input,form.busy .field textarea{opacity:.7}
 .sf-widget.compact .sf-drop span{color:var(--muted);font-size:14px}
 .sf-widget.compact .sf-drop small{font-size:12px;margin-top:4px}
 .sf-widget.compact .sf-item{padding:7px 10px;font-size:14px}
+
+/* review strip (top of footer) */
+.rv{border-bottom:1px solid var(--rule);padding:34px 0 30px;overflow:hidden}
+.rv-head{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.rv-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rv-title h2{font-family:"Anton",sans-serif;font-weight:400;font-size:28px;margin:0;letter-spacing:.01em}
+.rv-stars{color:#f4b400;letter-spacing:2px;font-size:20px;line-height:1}
+.rv-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rv-cta a:not(.btn){color:var(--ink);font-weight:600;font-size:15px}
+.rv-cta a:not(.btn):hover{color:var(--red)}
+.rv-btn{background:var(--red);border-color:var(--red);color:#fff}
+.rv-btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.rv-viewport{margin-top:24px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rv-viewport:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.rv-track{display:flex;gap:18px;width:max-content;animation:rvScroll var(--rv-secs,40s) linear infinite}
+.rv-dup{display:flex;gap:18px}
+.rv-viewport:hover .rv-track,.rv-viewport:focus-within .rv-track{animation-play-state:paused}
+@keyframes rvScroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+.rv-card{flex:0 0 340px;margin:0;background:var(--paper);border:1px solid var(--rule);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.rv-card .rv-stars{font-size:16px}
+.rv-card blockquote{margin:0;font-size:15px;line-height:1.55;color:#33302b;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv-card figcaption{margin-top:auto;font-weight:700;font-size:14px}
+.rv-card figcaption span{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+@media(max-width:600px){.rv-card{flex-basis:280px}.rv-title h2{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.rv-track{animation:none}.rv-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.rv-dup{display:none}}

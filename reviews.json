@@ -1,0 +1,6 @@
+{
+  "_how": "Reviews for the scrolling strip at the top of the footer. Only entries with rating 5 are shown. Copy each review from the shop's Google Business Profile: name as the reviewer shows it (first name and last initial is best), rating, the review text, and optionally the month as YYYY-MM. Rebuild/redeploy to publish.",
+  "googleReviewsUrl": "https://share.google/0Vn68X1k1L2ArwfiQ",
+  "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJHxYPoP17KogRkQ2E64qxoZU",
+  "reviews": []
+}

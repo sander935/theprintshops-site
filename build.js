@@ -8,6 +8,9 @@ const path = require("path");
 const OUT = path.join(__dirname, "dist");
 const LIVE = "https://www.theprintshops.ca";
 const BASE = process.env.SITE_BASE || LIVE; // canonical/sitemap host
+// Customer reviews for the footer strip (edit reviews.json). Only 5-star reviews are shown.
+const REVIEWS_DATA = JSON.parse(require("fs").readFileSync(require("path").join(__dirname,"reviews.json"),"utf8"));
+const REVIEWS = (REVIEWS_DATA.reviews||[]).filter(r=>Number(r.rating)===5 && String(r.text||"").trim() && String(r.name||"").trim());
 const PHONE = "705 445 2880", TEL = "+17054452880", EMAIL = "info@theprintshops.ca";
 const AREAS = ["Collingwood", "The Blue Mountains", "Wasaga Beach", "Thornbury", "Stayner", "Meaford", "Creemore"];
 const GEO = { lat: "44.5009", lng: "-80.2169" };
@@ -218,11 +221,31 @@ ${svc}
 </header>`;
 }
 
+function reviewStrip(){
+  const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const card=r=>`<figure class="rv-card"><span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>${esc(String(r.text).trim())}</blockquote><figcaption>${esc(String(r.name).trim())}<span>Google review</span></figcaption></figure>`;
+  const cards=REVIEWS.map(card).join("");
+  const secs=Math.max(30,REVIEWS.length*7);
+  return `<section class="rv" aria-labelledby="rvTitle">
+  <div class="wrap rv-head">
+    <div class="rv-title"><span class="rv-stars" aria-hidden="true">★★★★★</span><h2 id="rvTitle">5-star rated on Google</h2></div>
+    <div class="rv-cta">
+      <a href="${esc(REVIEWS_DATA.googleReviewsUrl)}" target="_blank" rel="noopener">Read our Google reviews</a>
+      <a class="btn sm rv-btn" href="${esc(REVIEWS_DATA.writeReviewUrl)}" target="_blank" rel="noopener">Leave a review</a>
+    </div>
+  </div>${REVIEWS.length?`
+  <div class="rv-viewport" tabindex="0" aria-label="Customer reviews, scrolling">
+    <div class="rv-track" style="--rv-secs:${secs}s">${cards}<div class="rv-dup" aria-hidden="true">${cards}</div></div>
+  </div>`:""}
+</section>`;
+}
+
 function footer(root){
   const prod = PRODUCTS.slice(0,6).map(p=>`          <a href="${L(root,"printing/"+p[0]+"/")}">${p[1]}</a>`).join("\n");
   const svc = SERVICES.map(s=>`          <a href="${L(root,"services/"+s[0]+"/")}">${s[1]}</a>`).join("\n");
   return `
 <footer>
+${reviewStrip()}
   <div class="wrap">
     <div class="foot">
       <div>
