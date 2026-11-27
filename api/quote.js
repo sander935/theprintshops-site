@@ -3,10 +3,12 @@
 // Until email is set up the endpoint answers 503 and the site falls back to opening the visitor's email app.
 const { EMAIL_RE, clean, oneLine, parseBody, attributionLines, mailConfigured, sendToShop,
   resendConfig, graphConfig, _resetGraphToken } = require("./_lib/common");
+const { verifyFiles, fileLines } = require("./_lib/files");
 
 const LIMITS = { source: 60, name: 120, company: 160, email: 200, phone: 60, product: 120, qty: 60, size: 200, details: 5000 };
 
-function buildMessage(input) {
+function buildMessage(input, files) {
+  files = files || [];
   const f = {};
   for (const k of Object.keys(LIMITS)) f[k] = clean(input && input[k], LIMITS[k]);
   for (const k of ["source", "name", "company", "email", "phone", "product", "qty", "size"]) f[k] = oneLine(f[k]);
@@ -24,10 +26,12 @@ function buildMessage(input) {
   if (f.qty) lines.push(`Quantity: ${f.qty}`);
   if (f.size) lines.push(`Size/finish: ${f.size}`);
   lines.push("", "Details:", f.details);
+  lines.push(...fileLines(files));
   lines.push(...attributionLines(input && input.attribution));
   lines.push("", "Reply to this email to respond to the customer directly.");
 
-  const subject = `Quote request${f.product ? " — " + f.product : ""} — ${f.name}`.slice(0, 200);
+  const att = files.length ? ` (+${files.length} file${files.length === 1 ? "" : "s"})` : "";
+  const subject = `Quote request${f.product ? " — " + f.product : ""} — ${f.name}${att}`.slice(0, 200);
   return { errors, subject, text: lines.join("\n"), replyTo: f.email };
 }
 
@@ -42,9 +46,16 @@ async function handler(req, res) {
   // Spam trap: a hidden field real visitors never see. Bots fill it; accept quietly and drop.
   if (clean(body.website, 200)) return res.status(200).json({ ok: true });
 
-  const { errors, subject, text, replyTo } = buildMessage(body);
-  if (errors.length) return res.status(400).json({ ok: false, error: "invalid", fields: errors });
+  const pre = buildMessage(body);
+  if (pre.errors.length) return res.status(400).json({ ok: false, error: "invalid", fields: pre.errors });
   if (!mailConfigured()) return res.status(503).json({ ok: false, error: "not_configured" });
+
+  // Files attached on the form were uploaded straight to storage; list the ones that exist.
+  let files = [];
+  if (Array.isArray(body.files) && body.files.length && process.env.FILE_LINK_SECRET) {
+    files = await verifyFiles(clean(body.sid, 60), body.files).catch(() => []);
+  }
+  const { subject, text, replyTo } = files.length ? buildMessage(body, files) : pre;
 
   try {
     await sendToShop({ subject, text, replyTo, replyName: oneLine(clean(body.name, 120)) });

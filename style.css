@@ -320,3 +320,11 @@ body.qm-lock{overflow:hidden}
 .sf-item .e{grid-column:1/-1;color:var(--red);font-size:13px}
 .sf-check{font-size:14px;color:var(--muted);border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:4px 0 20px}
 form.busy .field input,form.busy .field textarea{opacity:.7}
+.sf-drop{position:relative}
+.sf-note{display:none;color:var(--red);font-size:13px;margin-top:8px;line-height:1.45}
+.sf-widget.busy .sf-drop{opacity:.6;pointer-events:none}
+.sf-widget.compact .sf-drop{padding:12px 14px;text-align:left}
+.sf-widget.compact .sf-drop b{font-size:15px;color:var(--red)}
+.sf-widget.compact .sf-drop span{color:var(--muted);font-size:14px}
+.sf-widget.compact .sf-drop small{font-size:12px;margin-top:4px}
+.sf-widget.compact .sf-item{padding:7px 10px;font-size:14px}

@@ -349,6 +349,7 @@ const MODAL = `
         <div class="field"><label for="qm_email">Email <span class="req">*</span></label><input id="qm_email" type="email" autocomplete="email"></div>
         <div class="field"><label for="qm_product">Product</label><select id="qm_product"><option value="">Select a product…</option>${QM_OPTS}<option value="Other / custom">Other / custom</option></select></div>
         <div class="field"><label for="qm_details">What do you need? <span class="req">*</span></label><textarea id="qm_details" placeholder="Quantity, size, finish, deadline…"></textarea></div>
+        <div class="field"><span class="sf-label">Artwork</span><div id="qmFiles"></div></div>
         <button class="btn solid" type="submit">Request my estimate</button>
         <div class="qm-msg" id="qmMsg"></div>
         <p class="qm-call">Prefer to call? <a href="tel:+17054452880">705 445 2880</a></p>
@@ -357,9 +358,13 @@ const MODAL = `
   </div>
 </div>
 ${ATTRJS}
+<script src="/assets/upload-widget.js" defer></script>
 <script>
 (function(){
   var ov=document.getElementById('qmOverlay'); if(!ov) return;
+  var qmUp=null;
+  function up(){ if(!qmUp&&window.TPSUpload){var el=document.getElementById('qmFiles');if(el)qmUp=window.TPSUpload.mount(el,{compact:true});} return qmUp; }
+  document.addEventListener('DOMContentLoaded',up);
   var form=document.getElementById('qmForm'), msg=document.getElementById('qmMsg'), sel=document.getElementById('qm_product');
   var names=${QM_NAMES}, lastFocus=null;
   function openModal(slug){
@@ -392,9 +397,16 @@ ${ATTRJS}
     if(!name||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)||!phone||!details){msg.innerHTML='Please add your name, a valid email, phone, and what you need.';msg.classList.add('show');return;}
     var product=sel?sel.value:'';
     var btn=form.querySelector('button[type=submit]');
+    var u=up(), sent={sid:'',ok:[],failed:[]};
+    if(u&&u.busy())return;
+    function filesNote(){
+      var t=sent.ok.length?' '+sent.ok.length+' file'+(sent.ok.length>1?'s':'')+' attached.':'';
+      if(sent.failed.length)t+=' '+sent.failed.length+' file'+(sent.failed.length>1?'s':'')+' didn\\'t upload. Please send '+(sent.failed.length>1?'them':'it')+' on our <a href="/send-a-file/" style="color:var(--red)">Send a file</a> page.';
+      return t;
+    }
     function done(){
-      form.reset();
-      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day. Questions? Call <a href="tel:+17054452880" style="color:var(--red)">705 445 2880</a>.';
+      form.reset(); if(u)u.reset();
+      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day.'+filesNote()+' Questions? Call <a href="tel:+17054452880" style="color:var(--red)">705 445 2880</a>.';
       msg.classList.add('show');
     }
     var attr=window.tpsAttribution?window.tpsAttribution():{};
@@ -406,18 +418,22 @@ ${ATTRJS}
         +'Phone: '+encodeURIComponent(phone)+'%0D%0A'
         +'Product: '+encodeURIComponent(product)+'%0D%0A%0D%0A'
         +'Details:%0D%0A'+encodeURIComponent(details)
+        +(sent.ok.length?'%0D%0A%0D%0AFiles uploaded on the website: '+encodeURIComponent(sent.ok.map(function(f){return f.name;}).join(', ')):'')
         +(window.tpsSourceLine?'%0D%0A%0D%0A'+encodeURIComponent(window.tpsSourceLine(attr)):'');
       msg.innerHTML='Thanks — your email app is opening with the request ready to send. Prefer to call? <a href="tel:+17054452880" style="color:var(--red)">705 445 2880</a>.';
       msg.classList.add('show');
       window.location.href='mailto:info@theprintshops.ca?subject=Quote%20request&body='+body;
     }
-    btn.disabled=true;msg.innerHTML='Sending…';msg.classList.add('show');
-    fetch('/api/quote/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      source:'Website pop-up',name:name,email:email,phone:phone,product:product,details:details,
-      website:(document.getElementById('qm_website')||{}).value||'',attribution:attr
-    })}).then(function(r){return r.json().catch(function(){return {};});})
-      .then(function(j){if(j&&j.ok)done();else fallback();})
-      .catch(fallback)
+    btn.disabled=true;msg.classList.add('show');
+    msg.innerHTML=(u&&u.count())?'Uploading your files… please keep this open.':'Sending…';
+    ((u&&u.count())?u.upload({name:name,email:email}):Promise.resolve(null)).then(function(r){
+      if(r)sent=r; msg.innerHTML='Sending…';
+      return fetch('/api/quote/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        source:'Website pop-up',name:name,email:email,phone:phone,product:product,details:details,
+        website:(document.getElementById('qm_website')||{}).value||'',attribution:attr,sid:sent.sid,files:sent.ok
+      })}).then(function(r){return r.json().catch(function(){return {};});})
+        .then(function(j){if(j&&j.ok)done();else fallback();});
+    }).catch(fallback)
       .then(function(){btn.disabled=false;});
   });
 })();
@@ -891,9 +907,10 @@ function buildQuote(){
         </div>
         <div class="field"><label for="size">Size or finish</label><input id="size" name="size" type="text" placeholder="e.g. 8.5×11, double-sided, gloss"></div>
         <div class="field"><label for="details">Job details <span class="req">*</span></label><textarea id="details" name="details" placeholder="Tell us about the job — deadline, stock, colours, and anything else that helps." required></textarea></div>
+        <div class="field"><span class="sf-label">Artwork <span style="font-weight:400;color:var(--muted)">(optional)</span></span><div id="qFiles"></div></div>
+        <p class="sf-check">We print files exactly as supplied, so please check spelling, dates and contact details before you send.</p>
         <button class="btn solid" type="submit">Request my estimate</button>
         <div class="form-msg" id="formMsg"></div>
-        <p style="font-size:13px;color:var(--muted);margin:16px 0 0">Have artwork ready? <a href="${L(root,'send-a-file/')}" style="color:var(--red)">Send us your files</a> after you send this.</p>
       </form>
       <aside class="aside-quote">
         <h3>What to include</h3>
@@ -926,6 +943,9 @@ function buildQuote(){
   }
   var form=document.getElementById('quoteForm');
   var msg=document.getElementById('formMsg');
+  var qUp=null;
+  function upq(){ if(!qUp&&window.TPSUpload)qUp=window.TPSUpload.mount(document.getElementById('qFiles'),{}); return qUp; }
+  document.addEventListener('DOMContentLoaded',upq);
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var required=['name','email','phone','details'];
@@ -936,9 +956,16 @@ function buildQuote(){
     if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(document.getElementById('email').value.trim())){document.getElementById('email').focus();msg.textContent='Please enter a valid email address so we can reply.';msg.classList.add('show');return;}
     var v=function(id){return document.getElementById(id).value;};
     var btn=form.querySelector('button[type=submit]');
+    var u=upq(), sent={sid:'',ok:[],failed:[]};
+    if(u&&u.busy())return;
+    function filesNote(){
+      var t=sent.ok.length?' '+sent.ok.length+' file'+(sent.ok.length>1?'s':'')+' attached.':'';
+      if(sent.failed.length)t+=' '+sent.failed.length+' file'+(sent.failed.length>1?'s':'')+' didn\\'t upload. Please send '+(sent.failed.length>1?'them':'it')+' on our <a href="/send-a-file/" style="color:var(--red)">Send a file</a> page.';
+      return t;
+    }
     function done(){
-      form.reset();
-      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day. Questions? Call '+
+      form.reset(); if(u)u.reset();
+      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day.'+filesNote()+' Questions? Call '+
         '<a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>.';
       msg.classList.add('show');
     }
@@ -954,19 +981,23 @@ function buildQuote(){
         +'Quantity: '+encodeURIComponent(v('qty'))+'%0D%0A'
         +'Size/finish: '+encodeURIComponent(v('size'))+'%0D%0A%0D%0A'
         +'Details:%0D%0A'+encodeURIComponent(v('details'))
+        +(sent.ok.length?'%0D%0A%0D%0AFiles uploaded on the website: '+encodeURIComponent(sent.ok.map(function(f){return f.name;}).join(', ')):'')
         +(window.tpsSourceLine?'%0D%0A%0D%0A'+encodeURIComponent(window.tpsSourceLine(attr)):'');
       msg.innerHTML='Thanks — your email app will open with the request ready to send. Prefer to call? '+
         '<a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>.';
       msg.classList.add('show');
       window.location.href='mailto:${EMAIL}?subject=Estimate%20request&body='+body;
     }
-    btn.disabled=true;msg.textContent='Sending…';msg.classList.add('show');
-    fetch('/api/quote/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      source:'Quote page',name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),
-      product:v('product'),qty:v('qty'),size:v('size'),details:v('details'),website:v('q_website'),attribution:attr
-    })}).then(function(r){return r.json().catch(function(){return {};});})
-      .then(function(j){if(j&&j.ok)done();else fallback();})
-      .catch(fallback)
+    btn.disabled=true;msg.classList.add('show');
+    msg.textContent=(u&&u.count())?'Uploading your files… please keep this page open.':'Sending…';
+    ((u&&u.count())?u.upload({name:v('name').trim(),email:v('email').trim()}):Promise.resolve(null)).then(function(r){
+      if(r)sent=r; msg.textContent='Sending…';
+      return fetch('/api/quote/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        source:'Quote page',name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),
+        product:v('product'),qty:v('qty'),size:v('size'),details:v('details'),website:v('q_website'),attribution:attr,sid:sent.sid,files:sent.ok
+      })}).then(function(r){return r.json().catch(function(){return {};});})
+        .then(function(j){if(j&&j.ok)done();else fallback();});
+    }).catch(fallback)
       .then(function(){btn.disabled=false;});
   });
 })();
@@ -978,7 +1009,6 @@ function buildQuote(){
 // ---------------------------------------------------------------- send a file
 // Customer file upload. Files go straight from the browser to the private Blob store
 // (api/upload issues the tokens); api/upload-notify then emails info@ with download links.
-const UPLOAD_EXT = ["pdf","ai","eps","ps","psd","indd","idml","inx","zip","rar","7z","sit","sitx","jpg","jpeg","png","tif","tiff","gif","bmp","heic","webp","svg","doc","docx","xls","xlsx","csv","ppt","pptx","pub","txt","rtf","odt","cdr","qxp","pages","key","numbers","afdesign","afpub","afphoto","dwg","dxf"];
 function buildSendFile(){
   const root="../";
   let h = head(root,"Send Us Your Files — The Print Shop (Collingwood) Ltd.","Upload your print-ready artwork to The Print Shop in Collingwood. PDF, AI, EPS, InDesign, images and more, up to 500 MB per file.",BASE+"/send-a-file/",[crumb([["Home","/"],["Send a file","/send-a-file/"]])]);
@@ -1010,12 +1040,7 @@ function buildSendFile(){
         <div class="field"><label for="sf_job">What are the files for?</label><input id="sf_job" type="text" placeholder="e.g. 500 spring flyers, or your order or quote number"></div>
         <div class="field">
           <span class="sf-label">Files <span class="req">*</span></span>
-          <label class="sf-drop" id="sfDrop" for="sfFiles">
-            <input id="sfFiles" type="file" multiple>
-            <b>Drag files here</b> or <u>choose files</u>
-            <small>Up to 25 files, 500 MB each. PDF is best. We also take AI, EPS, PSD, InDesign (as a ZIP), JPG, PNG, TIFF, Word, Publisher and more.</small>
-          </label>
-          <ul class="sf-list" id="sfList" aria-live="polite"></ul>
+          <div id="sfFiles"></div>
         </div>
         <div class="field"><label for="sf_notes">Notes</label><textarea id="sf_notes" placeholder="Anything we should know: quantities, deadline, which file is which."></textarea></div>
         <p class="sf-check">We print files exactly as supplied, so please check spelling, dates and contact details before you send.</p>
@@ -1039,99 +1064,38 @@ function buildSendFile(){
 </main>`;
   h += footer(root) + MODAL + NAVJS;
   h += `
-<script src="${root}assets/blob-client.js" defer></script>
 <script>
 (function(){
-  var MAX=500*1024*1024, MAXFILES=25, BIG=25*1024*1024;
-  var OK=${JSON.stringify(UPLOAD_EXT)};
-  var form=document.getElementById('sfForm'), input=document.getElementById('sfFiles'), drop=document.getElementById('sfDrop');
-  var list=document.getElementById('sfList'), msg=document.getElementById('sfMsg'), btn=document.getElementById('sfSubmit');
-  var items=[], busy=false;
+  var form=document.getElementById('sfForm'), msg=document.getElementById('sfMsg'), btn=document.getElementById('sfSubmit'), w=null;
+  function widget(){ if(!w&&window.TPSUpload)w=window.TPSUpload.mount(document.getElementById('sfFiles'),{}); return w; }
+  document.addEventListener('DOMContentLoaded',widget);
   function v(id){return document.getElementById('sf_'+id).value.trim();}
   function say(html){msg.innerHTML=html;msg.classList.add('show');}
-  function fmt(n){return n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';}
-  function ext(n){var i=n.lastIndexOf('.');return i<0?'':n.slice(i+1).toLowerCase();}
-  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
-  function render(){
-    list.innerHTML='';
-    items.forEach(function(it,i){
-      var li=document.createElement('li');li.className='sf-item '+it.status;
-      var state=it.status==='uploading'?Math.round(it.pct)+'%':it.status==='done'?'Uploaded':it.status==='error'?'Failed':fmt(it.file.size);
-      li.innerHTML='<span class="n">'+esc(it.file.name)+'</span><span class="s">'+state+'</span>'+
-        (busy||it.status==='done'?'':'<button type="button" class="x" aria-label="Remove '+esc(it.file.name)+'">&times;</button>')+
-        '<span class="bar"><i style="width:'+(it.status==='done'?100:it.pct)+'%"></i></span>'+(it.err?'<span class="e">'+esc(it.err)+'</span>':'');
-      var x=li.querySelector('.x'); if(x) x.addEventListener('click',function(){items.splice(i,1);render();});
-      list.appendChild(li);
-    });
-  }
-  function add(fl){
-    var notes=[];
-    for(var i=0;i<fl.length;i++){
-      var f=fl[i];
-      if(items.length>=MAXFILES){notes.push('You can send up to '+MAXFILES+' files at a time.');break;}
-      if(OK.indexOf(ext(f.name))<0){notes.push(esc(f.name)+': this file type isn\\'t accepted. Try a PDF or ZIP.');continue;}
-      if(f.size>MAX){notes.push(esc(f.name)+' is over 500 MB. Please call us and we\\'ll arrange another way.');continue;}
-      if(!f.size){notes.push(esc(f.name)+' is empty.');continue;}
-      if(items.some(function(it){return it.file.name===f.name&&it.file.size===f.size;}))continue;
-      items.push({file:f,status:'ready',pct:0});
-    }
-    render();
-    if(notes.length)say(notes.join('<br>'));else msg.classList.remove('show');
-  }
-  input.addEventListener('change',function(){add(input.files);input.value='';});
-  ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();if(!busy)drop.classList.add('over');});});
-  ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over');});});
-  drop.addEventListener('drop',function(e){if(!busy&&e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files);});
-  window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue='';}});
-  function sid(){var a=new Uint8Array(18);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return (b%36).toString(36);}).join('');}
-  function safe(n){var e=ext(n),b=e?n.slice(0,-(e.length+1)):n;b=b.replace(/[^A-Za-z0-9._-]+/g,'-').replace(/-+/g,'-').replace(/^[-.]+|[-.]+$/g,'').slice(0,120)||'file';return e?b+'.'+e:b;}
+  var CALL='<a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>', MAIL='<a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a>';
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(busy)return;
+    var u=widget(); if(!u||u.busy())return;
     var req=['name','email','phone'];
     for(var i=0;i<req.length;i++){if(!v(req[i])){document.getElementById('sf_'+req[i]).focus();say('Please fill in your name, email and phone so we know who the files are from.');return;}}
     if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(v('email'))){document.getElementById('sf_email').focus();say('Please enter a valid email address.');return;}
-    var todo=items.filter(function(it){return it.status!=='done';});
-    if(!items.length){say('Please add at least one file.');return;}
-    if(!window.tpsBlobUpload){say('The uploader is still loading. Please try again in a moment.');return;}
-    busy=true;btn.disabled=true;form.classList.add('busy');
-    var id=sid(), day=new Date().toISOString().slice(0,10), payload=JSON.stringify({sid:id,name:v('name'),email:v('email')});
+    if(!u.count()){say('Please add at least one file.');return;}
+    btn.disabled=true;form.classList.add('busy');
     say('Uploading… please keep this page open until it finishes.');
-    todo.forEach(function(it){it.status='queued';it.pct=0;it.err='';});render();
-    var queue=todo.slice(), running=0;
-    function next(){
-      if(!queue.length){if(!running)finish();return;}
-      var it=queue.shift();running++;it.status='uploading';render();
-      window.tpsBlobUpload('uploads/'+day+'/'+id+'/'+safe(it.file.name),it.file,{
-        access:'private',handleUploadUrl:'/api/upload/',clientPayload:payload,multipart:it.file.size>BIG,
-        onUploadProgress:function(p){it.pct=p.percentage||0;var bar=list.children[items.indexOf(it)];if(bar){bar.querySelector('i').style.width=it.pct+'%';bar.querySelector('.s').textContent=Math.round(it.pct)+'%';}}
-      }).then(function(b){it.status='done';it.pathname=b.pathname;})
-        .catch(function(err){it.status='error';it.err=/file_type/.test(String(err&&err.message))?'This file type isn\\'t accepted.':'Upload failed. Check your connection and try again.';})
-        .then(function(){running--;render();next();});
-    }
-    next();next();
-    function finish(){
-      var ok=items.filter(function(it){return it.status==='done';}), bad=items.filter(function(it){return it.status==='error';});
-      if(!ok.length){busy=false;btn.disabled=false;form.classList.remove('busy');render();
-        say('Your files didn\\'t upload. Please try again, email them to <a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a>, or call <a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>.');return;}
+    u.upload({name:v('name'),email:v('email')}).then(function(r){
+      if(!r.ok.length){say('Your files didn\\'t upload. Please try again, email them to '+MAIL+', or call '+CALL+'.');return;}
       if(window.tpsLead)window.tpsLead('Send a file','');
-      fetch('/api/upload-notify/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        sid:id,name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),job:v('job'),notes:v('notes'),website:v('website'),
-        files:ok.map(function(it){return {pathname:it.pathname,name:it.file.name};}),
-        attribution:window.tpsAttribution?window.tpsAttribution():{}
-      })}).then(function(r){return r.json().catch(function(){return {};});}).then(function(j){
-        busy=false;btn.disabled=false;form.classList.remove('busy');
+      return fetch('/api/upload-notify/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        sid:r.sid,name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),job:v('job'),notes:v('notes'),website:v('website'),
+        files:r.ok,attribution:window.tpsAttribution?window.tpsAttribution():{}
+      })}).then(function(res){return res.json().catch(function(){return {};});}).then(function(j){
         if(j&&j.ok){
-          var extra=bad.length?' '+bad.length+' file'+(bad.length>1?'s':'')+' didn\\'t upload. You can try those again below.':'';
-          items=bad;render();
-          say('<b>Thanks, we have your files.</b> '+ok.length+' file'+(ok.length>1?'s':'')+' sent to the shop. We\\'ll be in touch if we have any questions.'+extra);
-        } else {
-          render();
-          say('Your files uploaded, but we couldn\\'t notify the shop. Please call <a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a> or email <a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a> so we know to look for them.');
-        }
-      }).catch(function(){busy=false;btn.disabled=false;form.classList.remove('busy');render();
-        say('Your files uploaded, but we couldn\\'t notify the shop. Please call <a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a> so we know to look for them.');});
-    }
+          var extra=r.failed.length?' '+r.failed.length+' file'+(r.failed.length>1?'s':'')+' didn\\'t upload. You can try '+(r.failed.length>1?'those':'it')+' again below.':'';
+          u.keepFailed();
+          say('<b>Thanks, we have your files.</b> '+r.ok.length+' file'+(r.ok.length>1?'s':'')+' sent to the shop. We\\'ll be in touch if we have any questions.'+extra);
+        } else say('Your files uploaded, but we couldn\\'t notify the shop. Please call '+CALL+' or email '+MAIL+' so we know to look for them.');
+      });
+    }).catch(function(){say('Your files may not have been sent. Please call '+CALL+' or email '+MAIL+' so we know to look for them.');})
+      .then(function(){btn.disabled=false;form.classList.remove('busy');});
   });
 })();
 </script>`;
@@ -1163,6 +1127,7 @@ const ICONS = path.join(__dirname,"icons");
 if (fs.existsSync(ICONS)) for (const f of fs.readdirSync(ICONS)) fs.copyFileSync(path.join(ICONS,f), path.join(OUT,f));
 // browser upload library for the Send a file page (bundled from src/ with npm run bundle-upload)
 fs.copyFileSync(path.join(__dirname,"vendor","blob-client.js"), path.join(OUT,"assets","blob-client.js"));
+fs.copyFileSync(path.join(__dirname,"src","upload-widget.js"), path.join(OUT,"assets","upload-widget.js"));
 // brand logos (SVG, converted from the shop's EPS files)
 const BRAND = path.join(__dirname,"brand");
 if (fs.existsSync(BRAND)) { fs.mkdirSync(path.join(OUT,"brand"),{recursive:true}); for (const f of fs.readdirSync(BRAND)) fs.copyFileSync(path.join(BRAND,f), path.join(OUT,"brand",f)); }
