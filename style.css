@@ -104,6 +104,11 @@ section{padding:80px 0}
 .promise .cell + .cell{border-left:1px solid var(--rule);padding-left:34px}
 .promise h3{font-size:22px;margin-bottom:10px}
 .promise p{color:var(--muted);margin:0;font-size:17px}
+@media(max-width:760px){
+  .promise .grid{grid-template-columns:1fr;padding:22px 0}
+  .promise .cell{padding:20px 0}
+  .promise .cell + .cell{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+}
 
 /* product index list */
 .prod-list{margin-top:44px;border-top:2px solid var(--ink)}
