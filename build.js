@@ -255,6 +255,7 @@ ${svc}
     <div class="legal">
       <span>© 2026 The Print Shop (Collingwood) Ltd. — printing in Collingwood since 1980.</span>
       <span>Good service at a fair price.</span>
+      <a class="credit" href="https://redashmedia.ca" target="_blank" rel="noopener">Created by RedAsh Media</a>
     </div>
   </div>
   <div class="colourbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
