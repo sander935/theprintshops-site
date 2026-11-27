@@ -720,13 +720,13 @@ function buildAbout(){
 <section>
   <div class="wrap rich">
     <p>When you need printing for your business, organisation or institution, you want a printer who delivers quality work, competitive rates and fast turnaround. It's tempting to look only at price — but the cheapest quote isn't a bargain if the printing is substandard.</p>
-    <p>Since 1980, The Print Shop (Collingwood) Ltd. has built its reputation by understanding what customers actually need and providing the range of services to meet it — fair prices, without compromising on quality.</p>
+    <p>Michael Donovan has owned and operated The Print Shop since 1980. In that time, the shop has built its reputation by understanding what customers actually need and providing the range of services to meet it — fair prices, without compromising on quality.</p>
     <blockquote>We're in the business of printing, but what we produce is bigger than ink and toner on paper. We print your ideas — and help tell your story.</blockquote>
     <h2>How we work</h2>
     <p>Most of the work happens right here in our shop: design, printing, and the bindery and finishing that turn a stack of sheets into a finished piece. For specialty jobs, we work with a network of trusted print partners. Either way, you deal with us from start to finish, and you're always talking to people who know your job.</p>
     <p>We measure our success by yours. If your printing helps your business do better, we've done our job.</p>
     <div class="sig">Michael P. Donovan
-      <span>Owner · <a href="mailto:michael@theprintshops.ca" style="color:var(--red);text-decoration:none">michael@theprintshops.ca</a></span>
+      <span>Owner and operator since 1980 · <a href="mailto:michael@theprintshops.ca" style="color:var(--red);text-decoration:none">michael@theprintshops.ca</a></span>
     </div>
     <p style="margin-top:36px"><a class="btn" href="${L(root,'printing/custom-printing/')}" style="background:var(--red);border-color:var(--red)">Get an estimate</a>
       <a class="btn ghost" href="${L(root,'contact-us/')}" style="margin-left:10px">Contact us</a></p>
