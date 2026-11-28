@@ -11,6 +11,17 @@ const BASE = process.env.SITE_BASE || LIVE; // canonical/sitemap host
 // Customer reviews for the footer strip (edit reviews.json). Only 5-star reviews are shown.
 const REVIEWS_DATA = JSON.parse(require("fs").readFileSync(require("path").join(__dirname,"reviews.json"),"utf8"));
 const REVIEWS = (REVIEWS_DATA.reviews||[]).filter(r=>Number(r.rating)===5 && String(r.text||"").trim() && String(r.name||"").trim());
+// Holiday closure notice. Shows in the bar under the top strip and on the Contact page, and hides
+// itself automatically once HOLIDAY.until has passed. Set HOLIDAY = null to remove it entirely.
+const HOLIDAY = {
+  text: "Closed December 24 at noon. Reopening Monday, January 4, 2027 at 8:00&nbsp;am.",
+  until: "2027-01-04T08:00:00-05:00",
+  schema: [
+    {"@type":"OpeningHoursSpecification","validFrom":"2026-12-24","validThrough":"2026-12-24","opens":"08:00","closes":"12:00"},
+    {"@type":"OpeningHoursSpecification","validFrom":"2026-12-25","validThrough":"2027-01-03","opens":"00:00","closes":"00:00"}
+  ]
+};
+const EXPIRE_JS = `<script>(function(e){try{if(e&&Date.now()>=Date.parse(e.getAttribute("data-until")))e.remove()}catch(x){}})(document.currentScript.previousElementSibling)</script>`;
 const PHONE = "705 445 2880", TEL = "+17054452880", EMAIL = "info@theprintshops.ca";
 const AREAS = ["Collingwood", "The Blue Mountains", "Wasaga Beach", "Thornbury", "Stayner", "Meaford", "Creemore"];
 const GEO = { lat: "44.5009", lng: "-80.2169" };
@@ -124,7 +135,7 @@ const write = (rel, html) => { const full = path.join(OUT, rel); fs.mkdirSync(pa
 const ld = o => '<script type="application/ld+json">\n' + JSON.stringify(o, null, 2) + '\n</script>';
 const urlFor = rel => "/" + rel.replace(/index\.html$/,"");
 
-function localbusiness(){ return {"@context":"https://schema.org","@type":"PrintShop","@id":BASE+"/#business","name":"The Print Shop (Collingwood) Ltd.","url":BASE+"/","telephone":"+1-705-445-2880","image":BASE+"/og-image.png","logo":BASE+"/brand/logo-landscape.png","priceRange":"$$","foundingDate":"1980","address":{"@type":"PostalAddress","streetAddress":"26 Ronell Crescent","addressLocality":"Collingwood","addressRegion":"ON","postalCode":"L9Y 4J7","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":GEO.lat,"longitude":GEO.lng},"areaServed":AREAS.map(a=>({"@type":"City","name":a})),"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],"slogan":"Good service at a fair price."}; }
+function localbusiness(){ return {"@context":"https://schema.org","@type":"PrintShop","@id":BASE+"/#business","name":"The Print Shop (Collingwood) Ltd.","url":BASE+"/","telephone":"+1-705-445-2880","image":BASE+"/og-image.png","logo":BASE+"/brand/logo-landscape.png","priceRange":"$$","foundingDate":"1980","address":{"@type":"PostalAddress","streetAddress":"26 Ronell Crescent","addressLocality":"Collingwood","addressRegion":"ON","postalCode":"L9Y 4J7","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":GEO.lat,"longitude":GEO.lng},"areaServed":AREAS.map(a=>({"@type":"City","name":a})),"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],...(HOLIDAY?{"specialOpeningHoursSpecification":HOLIDAY.schema}:{}),"slogan":"Good service at a fair price."}; }
 const crumb = trail => ({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":trail.map((t,i)=>({"@type":"ListItem","position":i+1,"name":t[0],...(t[1]?{"item":BASE+t[1]}:{})}))});
 const faqpage = items => ({"@context":"https://schema.org","@type":"FAQPage","mainEntity":items.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))});
 const productSchema = (n,d,u) => ({"@context":"https://schema.org","@type":"Product","name":n,"description":d,"url":BASE+u,"category":"Printing","brand":{"@type":"Brand","name":"The Print Shop (Collingwood) Ltd."},"offers":{"@type":"Offer","availability":"https://schema.org/InStock","priceCurrency":"CAD","seller":{"@id":BASE+"/#business"},"areaServed":"Collingwood, Ontario"}});
@@ -188,7 +199,8 @@ function header(root){
     <div>Here to help — <a href="tel:${TEL}">705&nbsp;445&nbsp;2880</a></div>
     <div>Open Monday to Friday<span class="sep">·</span>8:00&nbsp;am – 5:00&nbsp;pm</div>
   </div>
-</div>
+</div>${HOLIDAY?`
+<div class="holiday" role="note" data-until="${HOLIDAY.until}"><div class="wrap"><b>Holiday hours</b> ${HOLIDAY.text}</div></div>${EXPIRE_JS}`:""}
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="${L(root,'')}" aria-label="The Print Shop Collingwood, home">
@@ -868,7 +880,8 @@ function buildContact(){
           <dt>VISIT</dt>
           <dd>26 Ronell Crescent<br>Collingwood, Ontario&nbsp; L9Y 4J7</dd>
           <dt>HOURS</dt>
-          <dd>Monday to Friday<br>8:00&nbsp;am – 5:00&nbsp;pm</dd>
+          <dd>Monday to Friday<br>8:00&nbsp;am – 5:00&nbsp;pm</dd>${HOLIDAY?`
+          <dd class="holiday-dd" data-until="${HOLIDAY.until}"><b>Holiday hours:</b> ${HOLIDAY.text}</dd>${EXPIRE_JS}`:""}
         </dl>
         <div class="map">
           <iframe title="Map to The Print Shop, 26 Ronell Crescent, Collingwood"
@@ -1132,7 +1145,7 @@ function aux(){
   sm.push("</urlset>");
   write("sitemap.xml", sm.join("\n"));
   write("robots.txt", `User-agent: *\nAllow: /\n\n# Answer engines welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-  write("llms.txt", `# The Print Shop (Collingwood) Ltd.\n\n> Local, full-service print shop in Collingwood, Ontario, serving the Georgian Bay area since 1980. Good service at a fair price.\n\n## About\nThe Print Shop (Collingwood) Ltd. is a full-service printer in Collingwood, Ontario. Family-run reputation since 1980. Most design, printing, bindery and finishing is done in the shop, with a network of trusted print partners for specialty jobs. Customers deal with one local shop from quote to pickup.\n\n## Contact\n- Phone: 705 445 2880\n- Address: 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, Canada\n- Hours: Monday to Friday, 8:00 am – 5:00 pm\n- Request a free estimate: ${BASE}/printing/custom-printing/\n- Send print files (up to 500 MB each): ${BASE}/send-a-file/\n\n## Areas served\n${AREAS.join(", ")}\n\n## Products\nBusiness cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels, carbonless (NCR) forms, and more. Full list: ${BASE}/printing/\n\n## Services\nBindery & finishing, graphic design, booklet binding, printing & copying. Full list: ${BASE}/services/\n\n## Why choose a local printer\nUnlike online printers shipped from away, The Print Shop offers real people who look after your job, local pickup with no shipping wait, in-house design help, and more than 45 years of local experience.\n`);
+  write("llms.txt", `# The Print Shop (Collingwood) Ltd.\n\n> Local, full-service print shop in Collingwood, Ontario, serving the Georgian Bay area since 1980. Good service at a fair price.\n\n## About\nThe Print Shop (Collingwood) Ltd. is a full-service printer in Collingwood, Ontario. Family-run reputation since 1980. Most design, printing, bindery and finishing is done in the shop, with a network of trusted print partners for specialty jobs. Customers deal with one local shop from quote to pickup.\n\n## Contact\n- Phone: 705 445 2880\n- Address: 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, Canada\n- Hours: Monday to Friday, 8:00 am – 5:00 pm\n${HOLIDAY?"- Holiday hours: "+HOLIDAY.text.replace(/&nbsp;/g," ")+"\n":""}- Request a free estimate: ${BASE}/printing/custom-printing/\n- Send print files (up to 500 MB each): ${BASE}/send-a-file/\n\n## Areas served\n${AREAS.join(", ")}\n\n## Products\nBusiness cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels, carbonless (NCR) forms, and more. Full list: ${BASE}/printing/\n\n## Services\nBindery & finishing, graphic design, booklet binding, printing & copying. Full list: ${BASE}/services/\n\n## Why choose a local printer\nUnlike online printers shipped from away, The Print Shop offers real people who look after your job, local pickup with no shipping wait, in-house design help, and more than 45 years of local experience.\n`);
 }
 
 // ---------------------------------------------------------------- run
