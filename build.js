@@ -170,6 +170,7 @@ function head(root, title, desc, canonical, extraLd){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="0dFW593F_ayFg4I7EW3es2Ng_O3kQEfR9T-mKhEp3zo">
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
 ${metaBlock(canonical,title,desc,extraLd)}
