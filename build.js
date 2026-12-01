@@ -177,11 +177,12 @@ ${metaBlock(canonical,title,desc,extraLd)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="icon" href="${root}favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="${root}favicon-16.png">
-<link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
-<link rel="manifest" href="${root}site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
