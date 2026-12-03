@@ -98,6 +98,86 @@
       "source": "/file-upload{/}?",
       "destination": "/send-a-file/",
       "permanent": true
+    },
+    {
+      "source": "/services/perfect-binding{/}?",
+      "destination": "/services/booklet-binding/",
+      "permanent": true
+    },
+    {
+      "source": "/services/collating{/}?",
+      "destination": "/services/bindery-finishing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/stapling{/}?",
+      "destination": "/services/bindery-finishing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/folding{/}?",
+      "destination": "/services/bindery-finishing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/paper-cutting{/}?",
+      "destination": "/services/bindery-finishing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/logo-design{/}?",
+      "destination": "/services/graphic-design-services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/post-office-delivery{/}?",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/marketing-services-provider{/}?",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/banners{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/banners/(.*)",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/employment-forms{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/docLib{/}?",
+      "destination": "/printing/",
+      "permanent": true
+    },
+    {
+      "source": "/docLib/(.*)",
+      "destination": "/printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printcenter{/}?",
+      "destination": "/printing/",
+      "permanent": true
+    },
+    {
+      "source": "/index.iml",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/printer_at_work.iml",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
