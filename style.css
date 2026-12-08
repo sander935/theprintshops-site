@@ -392,3 +392,19 @@ form.busy .field input,form.busy .field textarea{opacity:.7}
   .rv-card blockquote p{-webkit-line-clamp:5;line-clamp:5}
 }
 @media (prefers-reduced-motion:reduce){.rv-track.rv-anim{animation:none}}
+
+/* Send a file: confirmation shown in place of the form */
+.sf-done{background:#fff;border:1px solid var(--rule);border-top:5px solid var(--red);padding:28px 28px 26px;outline:none;scroll-margin-top:120px}
+.sf-done .sf-done-meta{color:var(--muted);font-size:15px}
+.sf-done .sf-done-meta b{color:var(--ink)}
+.sf-done[hidden]{display:none}
+.sf-done .sf-done-kick{margin:0 0 6px;color:var(--red);font-weight:700;font-size:13px;letter-spacing:.14em}
+.sf-done h2{font-family:"Anton",sans-serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 12px}
+.sf-done p{font-size:16px;line-height:1.55;margin:0 0 14px}
+.sf-done-list{list-style:none;margin:4px 0 18px;padding:0;border-top:1px solid var(--rule)}
+.sf-done-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sf-done-list li .nm{overflow-wrap:anywhere;min-width:0}
+.sf-done-list li .nm::before{content:"\2713";color:var(--red);font-weight:700;margin-right:10px}
+.sf-done-list li .sz{color:var(--muted);white-space:nowrap}
+.sf-done .btn{margin-top:4px}
+@media(max-width:600px){.sf-done{padding:22px 18px}.sf-done h2{font-size:28px}}

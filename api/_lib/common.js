@@ -129,6 +129,57 @@ async function sendViaGraph(cfg, { subject, text, replyTo, replyName }) {
   }
 }
 
+// ---------------------------------------------------------------- customer confirmations
+// Emails one customer from the website address, under the shop's name, with replies going to
+// the shop's inbox (QUOTE_REPLY_TO, else the first QUOTE_TO address).
+const CUSTOMER_FROM_NAME = "The Print Shop (Collingwood)";
+function shopReplyTo(list) {
+  const r = String(process.env.QUOTE_REPLY_TO || "").trim();
+  return EMAIL_RE.test(r) ? r : list[0];
+}
+const fromAddress = (from) => (String(from).match(/<([^>]+)>\s*$/) || [null, String(from)])[1].trim();
+
+async function sendToCustomer({ to, subject, text, html }) {
+  if (!EMAIL_RE.test(String(to || ""))) throw new Error("bad_recipient");
+  const rcfg = resendConfig();
+  if (rcfg) {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${rcfg.key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: `${CUSTOMER_FROM_NAME} <${fromAddress(rcfg.from)}>`,
+        to: [to], subject, text, ...(html ? { html } : {}),
+        reply_to: `${CUSTOMER_FROM_NAME} <${shopReplyTo(rcfg.to)}>`,
+      }),
+    });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error(`resend ${r.status}: ${j.name || ""} ${j.message || ""}`);
+    }
+    return;
+  }
+  const gcfg = graphConfig();
+  if (gcfg) {
+    const token = await getGraphToken(gcfg);
+    const r = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(gcfg.from)}/sendMail`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: {
+          subject,
+          body: html ? { contentType: "HTML", content: html } : { contentType: "Text", content: text },
+          toRecipients: [{ emailAddress: { address: to } }],
+          replyTo: [{ emailAddress: { address: shopReplyTo(gcfg.to), name: CUSTOMER_FROM_NAME } }],
+        },
+        saveToSentItems: true,
+      }),
+    });
+    if (r.status !== 202) throw new Error(`sendMail ${r.status}`);
+    return;
+  }
+  throw new Error("not_configured");
+}
+
 // Sends to QUOTE_TO. Throws Error("not_configured") when no email provider is set up.
 async function sendToShop(msg) {
   const rcfg = resendConfig();
@@ -140,6 +191,6 @@ async function sendToShop(msg) {
 
 module.exports = {
   EMAIL_RE, clean, oneLine, parseBody, attributionLines,
-  mailConfigured, sendToShop, resendConfig, graphConfig,
+  mailConfigured, sendToShop, sendToCustomer, resendConfig, graphConfig,
   _resetGraphToken: () => { tokenCache = { key: "", token: "", exp: 0 }; },
 };

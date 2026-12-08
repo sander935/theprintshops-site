@@ -1,8 +1,9 @@
 // Vercel Function: POST /api/quote
 // Emails each quote request to the shop (see api/_lib/common.js for the email settings).
 // Until email is set up the endpoint answers 503 and the site falls back to opening the visitor's email app.
-const { EMAIL_RE, clean, oneLine, parseBody, attributionLines, mailConfigured, sendToShop,
+const { EMAIL_RE, clean, oneLine, parseBody, attributionLines, mailConfigured, sendToShop, sendToCustomer,
   resendConfig, graphConfig, _resetGraphToken } = require("./_lib/common");
+const { buildConfirmation, refFor } = require("./_lib/confirm");
 const { verifyFiles, fileLines } = require("./_lib/files");
 
 const LIMITS = { source: 60, name: 120, company: 160, email: 200, phone: 60, product: 120, qty: 60, size: 200, details: 5000 };
@@ -27,6 +28,7 @@ function buildMessage(input, files) {
   if (f.size) lines.push(`Size/finish: ${f.size}`);
   lines.push("", "Details:", f.details);
   lines.push(...fileLines(files));
+  if (files.length && input && input.sid) lines.push(`Reference: ${refFor(input.sid)}`, "The customer was sent an automatic confirmation listing these files.");
   lines.push(...attributionLines(input && input.attribution));
   lines.push("", "Reply to this email to respond to the customer directly.");
 
@@ -59,11 +61,23 @@ async function handler(req, res) {
 
   try {
     await sendToShop({ subject, text, replyTo, replyName: oneLine(clean(body.name, 120)) });
-    return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("quote: send failed:", err && err.message);
     return res.status(502).json({ ok: false, error: "send_failed" });
   }
+  // With artwork attached, the customer gets a confirmation listing the files that arrived.
+  let confirmed = false;
+  if (files.length) {
+    try {
+      await sendToCustomer({ to: replyTo, ...buildConfirmation({
+        kind: "quote", name: clean(body.name, 120), product: oneLine(clean(body.product, 120)), found: files, sid: clean(body.sid, 60),
+      }) });
+      confirmed = true;
+    } catch (err) {
+      console.error("quote: confirmation failed:", err && err.message);
+    }
+  }
+  return res.status(200).json({ ok: true, confirmed });
 }
 
 module.exports = handler;

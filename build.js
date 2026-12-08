@@ -436,9 +436,9 @@ ${ATTRJS}
       if(sent.failed.length)t+=' '+sent.failed.length+' file'+(sent.failed.length>1?'s':'')+' didn\\'t upload. Please send '+(sent.failed.length>1?'them':'it')+' on our <a href="/send-a-file/" style="color:var(--red)">Send a file</a> page.';
       return t;
     }
-    function done(){
+    function done(j){
       form.reset(); if(u)u.reset();
-      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day.'+filesNote()+' Questions? Call <a href="tel:+17054452880" style="color:var(--red)">705 445 2880</a>.';
+      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day.'+filesNote()+(j&&j.confirmed?' A confirmation email listing your files is on its way.':'')+' Questions? Call <a href="tel:+17054452880" style="color:var(--red)">705 445 2880</a>.';
       msg.classList.add('show');
     }
     var attr=window.tpsAttribution?window.tpsAttribution():{};
@@ -464,7 +464,7 @@ ${ATTRJS}
         source:'Website pop-up',name:name,email:email,phone:phone,product:product,details:details,
         website:(document.getElementById('qm_website')||{}).value||'',attribution:attr,sid:sent.sid,files:sent.ok
       })}).then(function(r){return r.json().catch(function(){return {};});})
-        .then(function(j){if(j&&j.ok)done();else fallback();});
+        .then(function(j){if(j&&j.ok)done(j);else fallback();});
     }).catch(fallback)
       .then(function(){btn.disabled=false;});
   });
@@ -996,9 +996,9 @@ function buildQuote(){
       if(sent.failed.length)t+=' '+sent.failed.length+' file'+(sent.failed.length>1?'s':'')+' didn\\'t upload. Please send '+(sent.failed.length>1?'them':'it')+' on our <a href="/send-a-file/" style="color:var(--red)">Send a file</a> page.';
       return t;
     }
-    function done(){
+    function done(j){
       form.reset(); if(u)u.reset();
-      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day.'+filesNote()+' Questions? Call '+
+      msg.innerHTML='Thanks — we have your request and will reply with a price, usually the same business day.'+filesNote()+(j&&j.confirmed?' A confirmation email listing your files is on its way.':'')+' Questions? Call '+
         '<a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>.';
       msg.classList.add('show');
     }
@@ -1029,7 +1029,7 @@ function buildQuote(){
         source:'Quote page',name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),
         product:v('product'),qty:v('qty'),size:v('size'),details:v('details'),website:v('q_website'),attribution:attr,sid:sent.sid,files:sent.ok
       })}).then(function(r){return r.json().catch(function(){return {};});})
-        .then(function(j){if(j&&j.ok)done();else fallback();});
+        .then(function(j){if(j&&j.ok)done(j);else fallback();});
     }).catch(fallback)
       .then(function(){btn.disabled=false;});
   });
@@ -1058,6 +1058,7 @@ function buildSendFile(){
 <section>
   <div class="wrap">
     <div class="cols">
+      <div class="sf-done" id="sfDone" tabindex="-1" role="status" aria-live="polite" hidden></div>
       <form class="quote-form" id="sfForm" novalidate>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input id="sf_website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <h2>Your files</h2>
@@ -1105,6 +1106,29 @@ function buildSendFile(){
   function v(id){return document.getElementById('sf_'+id).value.trim();}
   function say(html){msg.innerHTML=html;msg.classList.add('show');}
   var CALL='<a href="tel:${TEL}" style="color:var(--red)">${PHONE}</a>', MAIL='<a href="mailto:${EMAIL}" style="color:var(--red)">${EMAIL}</a>';
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function size(n){if(!n)return '';if(n>=1073741824)return (n/1073741824).toFixed(2)+' GB';if(n>=1048576)return (n/1048576).toFixed(1)+' MB';return Math.max(1,Math.round(n/1024))+' KB';}
+  var done=document.getElementById('sfDone');
+  // Clear confirmation in place of the form, listing the files the shop's storage confirmed.
+  function showDone(j, r, email){
+    var list=(j.files&&j.files.length?j.files:r.ok).map(function(f){return '<li><span class="nm">'+esc(f.name)+'</span><span class="sz">'+esc(size(f.size))+'</span></li>';}).join('');
+    var n=(j.files||r.ok).length, when=new Date().toLocaleString('en-CA',{dateStyle:'medium',timeStyle:'short'});
+    done.innerHTML='<p class="sf-done-kick">'+(n>1?'FILES RECEIVED':'FILE RECEIVED')+'</p>'
+      +'<h2>Thanks, your file'+(n>1?'s have':' has')+' arrived.</h2>'
+      +'<p class="sf-done-meta">Received '+esc(when)+(j.ref?' &nbsp;·&nbsp; Reference <b>'+esc(j.ref)+'</b>':'')+'</p>'
+      +'<ul class="sf-done-list">'+list+'</ul>'
+      +(j.confirmed?'<p>A confirmation email is on its way to <b>'+esc(email)+'</b>.</p>':'<p>Keep this page or note your reference. We couldn\\'t send a confirmation email this time.</p>')
+      +'<p>We print files as supplied and check every job on press. If anything needs a closer look, we\\'ll be in touch. Questions? Call '+CALL+'.</p>'
+      +'<button type="button" class="btn ghost" id="sfAgain">Send more files</button>';
+    done.hidden=false;
+    if(!r.failed.length){form.hidden=true;msg.classList.remove('show');}
+    document.getElementById('sfAgain').addEventListener('click',function(){
+      done.hidden=true;form.hidden=false;var w2=widget();if(w2)w2.reset();
+      ['job','notes'].forEach(function(k){document.getElementById('sf_'+k).value='';});
+      msg.classList.remove('show');document.getElementById('sf_job').focus();
+    });
+    done.focus();done.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var u=widget(); if(!u||u.busy())return;
@@ -1122,9 +1146,8 @@ function buildSendFile(){
         files:r.ok,attribution:window.tpsAttribution?window.tpsAttribution():{}
       })}).then(function(res){return res.json().catch(function(){return {};});}).then(function(j){
         if(j&&j.ok){
-          var extra=r.failed.length?' '+r.failed.length+' file'+(r.failed.length>1?'s':'')+' didn\\'t upload. You can try '+(r.failed.length>1?'those':'it')+' again below.':'';
-          u.keepFailed();
-          say('<b>Thanks, we have your files.</b> '+r.ok.length+' file'+(r.ok.length>1?'s':'')+' sent to the shop. We\\'ll be in touch if we have any questions.'+extra);
+          showDone(j, r, v('email'));
+          if(r.failed.length){u.keepFailed();say(r.failed.length+' file'+(r.failed.length>1?'s':'')+' didn\\'t upload. You can try '+(r.failed.length>1?'them':'it')+' again here.');}
         } else say('Your files uploaded, but we couldn\\'t notify the shop. Please call '+CALL+' or email '+MAIL+' so we know to look for them.');
       });
     }).catch(function(){say('Your files may not have been sent. Please call '+CALL+' or email '+MAIL+' so we know to look for them.');})
