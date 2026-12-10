@@ -45,6 +45,66 @@
       "permanent": true
     },
     {
+      "source": "/contact{/}?",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/feature/presidents-letter{/}?",
+      "destination": "/feature/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/announcements{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/calendars{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/check-printing{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/pocket-folders{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/programs{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/reports{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/table-tents{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/color-copies{/}?",
+      "destination": "/services/printing-copying-services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mailing-services{/}?",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/blank.htm",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/help-center/privacy{/}?",
       "destination": "/privacy/",
       "permanent": true
