@@ -45,6 +45,21 @@
       "permanent": true
     },
     {
+      "source": "/help-center/privacy{/}?",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/help-center/preparing-artwork-files{/}?",
+      "destination": "/send-a-file/",
+      "permanent": true
+    },
+    {
+      "source": "/printing/memo-and-notepads{/}?",
+      "destination": "/printing/custom-printing/",
+      "permanent": true
+    },
+    {
       "source": "/help-center/terms-conditions{/}?",
       "destination": "/terms/",
       "permanent": true
