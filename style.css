@@ -5,7 +5,7 @@
   --ink:#1a1a1a;
   --muted:#6b675e;
   --rule:#ddd8cc;
-  --red:#e23a2e;
+  --red:#cc2c22;
   --red-dark:#a82419;
   --c:#00a6e0; --m:#e5007e; --y:#ffd400; --k:#1a1a1a;
   --maxw:1180px;
@@ -408,3 +408,16 @@ form.busy .field input,form.busy .field textarea{opacity:.7}
 .sf-done-list li .sz{color:var(--muted);white-space:nowrap}
 .sf-done .btn{margin-top:4px}
 @media(max-width:600px){.sf-done{padding:22px 18px}.sf-done h2{font-size:28px}}
+
+/* Areas we serve */
+.areas-band{background:var(--paper);border-top:1px solid var(--rule)}
+.area-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.area-links a{display:inline-block;padding:12px 18px;border:1px solid var(--rule);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.area-links a:hover{border-color:var(--red);color:var(--red)}
+.area-picks{margin:6px 0 18px;padding-left:20px}
+.area-picks li{margin:0 0 10px;line-height:1.5}
+.area-picks a{color:var(--red);font-weight:600}
+.detail .body a{color:var(--red)}
+.foot .serving{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:520px}
+.foot .serving a{color:var(--ink);font-weight:600}
+@media(max-width:560px){.area-links a{flex:1 1 calc(50% - 6px);text-align:center;padding:12px 10px;font-size:15px}}

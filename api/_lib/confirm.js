@@ -62,7 +62,7 @@ function buildConfirmation({ kind, name, job, product, found, sid, now = Date.no
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#faf8f3;border:1px solid #ddd8cc">
 <tr><td style="background:#1a1a1a;padding:18px 28px;color:#faf8f3;font-size:15px;font-weight:bold;letter-spacing:.04em">THE PRINT SHOP <span style="color:#e23a2e">(COLLINGWOOD)</span></td></tr>
 <tr><td style="padding:28px">
-<p style="margin:0 0 6px;font-size:13px;font-weight:bold;letter-spacing:.12em;color:#e23a2e">${isQuote ? "QUOTE REQUEST RECEIVED" : (n === 1 ? "FILE RECEIVED" : "FILES RECEIVED")}</p>
+<p style="margin:0 0 6px;font-size:13px;font-weight:bold;letter-spacing:.12em;color:#cc2c22">${isQuote ? "QUOTE REQUEST RECEIVED" : (n === 1 ? "FILE RECEIVED" : "FILES RECEIVED")}</p>
 <p ${p}>${esc(hi)}</p>
 <p ${p}>${esc(intro)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;border-top:1px solid #ddd8cc">
@@ -71,8 +71,8 @@ ${files.map((f) => `<tr><td style="padding:10px 0;border-bottom:1px solid #ddd8c
 ${detail ? `<p style="margin:0 0 4px;font-size:15px;color:#1a1a1a"><b>${label}:</b> ${esc(detail)}</p>` : ""}
 <p style="margin:0 0 18px;font-size:15px;color:#1a1a1a"><b>Reference:</b> ${esc(ref)}</p>
 <p ${p}>${esc(next)}</p>
-${holiday ? `<p style="margin:0 0 16px;padding:10px 12px;border-left:3px solid #e23a2e;background:#f1eee5;font-size:14px;line-height:1.5;color:#1a1a1a">${esc(holiday)}</p>` : ""}
-<p ${p}>Questions? Reply to this email or call <a href="tel:${SHOP.tel}" style="color:#e23a2e;text-decoration:none;font-weight:bold">${SHOP.phone}</a>.</p>
+${holiday ? `<p style="margin:0 0 16px;padding:10px 12px;border-left:3px solid #cc2c22;background:#f1eee5;font-size:14px;line-height:1.5;color:#1a1a1a">${esc(holiday)}</p>` : ""}
+<p ${p}>Questions? Reply to this email or call <a href="tel:${SHOP.tel}" style="color:#cc2c22;text-decoration:none;font-weight:bold">${SHOP.phone}</a>.</p>
 </td></tr>
 <tr><td style="padding:18px 28px;border-top:1px solid #ddd8cc;font-size:13px;line-height:1.5;color:#6b675e">${esc(SHOP.name)}<br>${esc(SHOP.address)}<br><a href="${SHOP.site}" style="color:#6b675e">www.theprintshops.ca</a></td></tr>
 </table></td></tr></table></body></html>`;

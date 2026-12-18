@@ -128,6 +128,53 @@ const FAQ = {
   "printing-copying-services":[["Do you do short-run and same-day copying?","Yes — colour and black-and-white copying and printing, from a few pages to long production runs, as a full-service local printer."]],
 };
 
+
+// Home page questions (also published as FAQPage markup).
+const HOME_FAQ = [
+  ["Where is The Print Shop in Collingwood?","We're at 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, open Monday to Friday, 8:00 am to 5:00 pm. Customers come to us from across southern Georgian Bay, including The Blue Mountains, Wasaga Beach, Thornbury, Stayner, Meaford and Creemore."],
+  ["What does The Print Shop print?","Business cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels and carbonless forms, plus bindery and finishing, booklet binding, graphic design and everyday printing and copying."],
+  ["How do I get a price for a print job?","Request a free estimate online or call 705 445 2880. Tell us the product, quantity, size and finish, and we usually reply with a price the same business day."],
+  ["How do I send my print files?","Upload them on our Send a file page. We take PDF, Illustrator, EPS, InDesign packages, Photoshop, images, Word and PowerPoint files, up to 500 MB each. You'll get an on-screen and email confirmation once they arrive."],
+  ["Do you print files exactly as supplied?","Yes. We print your file as supplied, so check spelling, dates and contact details before you send it. We check print quality on press, and if anything looks off we'll contact you before the job goes out."],
+  ["Can you design my print job?","Yes. Our graphic design service can build a piece from scratch or clean up your file so it prints properly, with the right size, bleed, colours and resolution."],
+  ["Can I pick up my order in Collingwood?","Yes. Orders are ready for pickup at our shop on Ronell Crescent, with no shipping wait. Ask about delivery when you request your quote."],
+  ["Can you handle a rush print job?","Often, yes. Call 705 445 2880 with your deadline and we'll tell you what's possible before you commit."],
+];
+
+// Towns around Collingwood that the shop serves (one page each under /areas/).
+const TOWNS = [
+  {slug:"the-blue-mountains", name:"The Blue Mountains", short:"Blue Mountains", drive:"about 15 minutes",
+   lede:"Printing for resorts, rentals, restaurants and shops across The Blue Mountains, from a local print shop just down the road in Collingwood.",
+   local:"Businesses around Blue Mountain Village, Craigleith and the Georgian Peaks area run on visitors, and visitors pick up paper: rack cards in the lobby, menus on the table, a welcome booklet in the chalet. When the season turns, you need those pieces fast and you need them right. Our shop is about 15 minutes away on Ronell Crescent in Collingwood, so there is no shipping wait and no guessing who to call.",
+   picks:["rack-cards","brochures","booklets","business-cards","postcards","labels"],
+   faq:[["Do you print for businesses in The Blue Mountains?","Yes. We print for resorts, short-term rentals, restaurants, shops and trades across The Blue Mountains, including Blue Mountain Village and Craigleith. Our shop is about 15 minutes away in Collingwood."],["Can you print rental welcome booklets and rack cards?","Yes. Welcome booklets, house guides and rack cards for rental properties and hospitality businesses are a regular job for us. Send your file or ask our designers to lay it out."]]},
+  {slug:"wasaga-beach", name:"Wasaga Beach", short:"Wasaga Beach", drive:"about 20 minutes",
+   lede:"Printing for Wasaga Beach businesses, events and summer promotions, from a full-service print shop about 20 minutes away in Collingwood.",
+   local:"Wasaga Beach businesses have a short, busy season and a lot to say in it. Flyers for the long weekend, rack cards for the visitor racks, door hangers for a new service, postcards for the off-season. We print all of it in Collingwood, about 20 minutes from the beach, so your order is ready for pickup without a shipping delay.",
+   picks:["flyers","rack-cards","door-hangers","postcards","business-cards","sell-sheets"],
+   faq:[["Do you print for businesses in Wasaga Beach?","Yes. We print flyers, rack cards, door hangers, postcards and business cards for Wasaga Beach businesses and events. Our shop is about 20 minutes away in Collingwood."],["Can I order without driving to Collingwood twice?","Yes. Request your quote online and upload your files on our Send a file page, then make one trip to pick up the finished job, or ask about delivery."]]},
+  {slug:"thornbury", name:"Thornbury", short:"Thornbury", drive:"about 20 minutes",
+   lede:"Printing for Thornbury shops, restaurants, makers and real estate, from a local print shop about 20 minutes away in Collingwood.",
+   local:"Thornbury's main street, harbour and orchards keep a lot of small businesses busy. Labels for products, menus and table pieces for restaurants, feature sheets for real estate, business cards for everyone. We print them in Collingwood, about 20 minutes east, and you deal with the same people from quote to pickup.",
+   picks:["labels","brochures","sell-sheets","business-cards","rack-cards","envelopes"],
+   faq:[["Do you print product labels for Thornbury businesses?","Yes. We print product, packaging and promotional labels on paper, gloss, vinyl or static cling, on sheets or rolls. Tell us where the label ends up and we'll match the stock."],["How far is The Print Shop from Thornbury?","About 20 minutes. We're at 26 Ronell Crescent in Collingwood, open Monday to Friday, 8:00 am to 5:00 pm."]]},
+  {slug:"meaford", name:"Meaford", short:"Meaford", drive:"about 35 minutes",
+   lede:"Printing for Meaford businesses, farms, groups and events, from a full-service print shop in Collingwood.",
+   local:"For Meaford businesses and organizations, a reliable printer saves the trip to the city. Carbonless forms for the shop or the farm, newsletters for a club or congregation, envelopes and letterhead for the office, programs for an event. We're about 35 minutes away in Collingwood, and most of the job can be handled online before you pick it up.",
+   picks:["carbonless-forms","newsletters","envelopes","booklets","business-cards","labels"],
+   faq:[["Do you print carbonless forms for Meaford businesses?","Yes. Invoices, work orders and receipts in 2-part or 3-part sets, padded or booked, with sequential numbering available."],["Can I send my files from Meaford?","Yes. Upload them on our Send a file page, up to 500 MB per file, and you'll get a confirmation email once they arrive."]]},
+  {slug:"stayner", name:"Stayner", short:"Stayner", drive:"about 15 minutes",
+   lede:"Printing for Stayner and Clearview businesses, trades, schools and groups, from a local print shop about 15 minutes away in Collingwood.",
+   local:"Stayner and the rest of Clearview Township are full of trades, farms, schools and community groups that need practical print: forms that hold up on a job site, door hangers for a new service area, newsletters and programs for the school or the arena. Our Collingwood shop is about 15 minutes up the road.",
+   picks:["carbonless-forms","door-hangers","business-cards","newsletters","flyers","booklets"],
+   faq:[["Do you print for businesses in Stayner and Clearview?","Yes. We print forms, door hangers, business cards, newsletters and flyers for businesses, trades, schools and groups across Clearview Township. Our shop is about 15 minutes away in Collingwood."],["Do you print numbered work orders?","Yes. Carbonless work orders and invoices can be sequentially numbered and padded or booked so they're easy to use in the truck or at the counter."]]},
+  {slug:"creemore", name:"Creemore", short:"Creemore", drive:"about 25 minutes",
+   lede:"Printing for Creemore shops, makers, events and groups, from a local print shop in Collingwood.",
+   local:"Creemore's shops, makers and festivals need print that looks as good as the village does: labels for products, postcards and rack cards for visitors, flyers and programs for events. We print it all in Collingwood, about 25 minutes north, with design help if you need it.",
+   picks:["labels","postcards","rack-cards","flyers","booklets","business-cards"],
+   faq:[["Do you print for Creemore businesses and events?","Yes. We print labels, postcards, rack cards, flyers and event programs for Creemore businesses and groups. Our shop is about 25 minutes away in Collingwood."],["Can you help design an event program?","Yes. Our designers can lay out programs and booklets from your content, then we print and bind them in the same shop."]]},
+];
+
 // ---------------------------------------------------------------- helpers
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const L = (root, p) => p === "" ? root + "index.html" : root + p + "index.html";
@@ -135,7 +182,7 @@ const write = (rel, html) => { const full = path.join(OUT, rel); fs.mkdirSync(pa
 const ld = o => '<script type="application/ld+json">\n' + JSON.stringify(o, null, 2) + '\n</script>';
 const urlFor = rel => "/" + rel.replace(/index\.html$/,"");
 
-function localbusiness(){ return {"@context":"https://schema.org","@type":"PrintShop","@id":BASE+"/#business","name":"The Print Shop (Collingwood) Ltd.","url":BASE+"/","telephone":"+1-705-445-2880","image":BASE+"/og-image.png","logo":BASE+"/brand/logo-landscape.png","priceRange":"$$","foundingDate":"1980","address":{"@type":"PostalAddress","streetAddress":"26 Ronell Crescent","addressLocality":"Collingwood","addressRegion":"ON","postalCode":"L9Y 4J7","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":GEO.lat,"longitude":GEO.lng},"areaServed":AREAS.map(a=>({"@type":"City","name":a})),"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],...(HOLIDAY?{"specialOpeningHoursSpecification":HOLIDAY.schema}:{}),"slogan":"Good service at a fair price."}; }
+function localbusiness(){ return {"@context":"https://schema.org","@type":"LocalBusiness","@id":BASE+"/#business","name":"The Print Shop (Collingwood) Ltd.","alternateName":"The Print Shop Collingwood","description":"Commercial printer and print shop in Collingwood, Ontario since 1980. Business cards, brochures, flyers, postcards, booklets, labels and carbonless forms, plus bindery, finishing and graphic design for businesses across southern Georgian Bay.","url":BASE+"/","telephone":"+1-705-445-2880","email":EMAIL,"image":BASE+"/og-image.png","logo":BASE+"/brand/logo-landscape.png","priceRange":"$$","foundingDate":"1980","founder":{"@type":"Person","name":"Michael Donovan"},"address":{"@type":"PostalAddress","streetAddress":"26 Ronell Crescent","addressLocality":"Collingwood","addressRegion":"ON","postalCode":"L9Y 4J7","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":GEO.lat,"longitude":GEO.lng},"hasMap":"https://www.google.com/maps/search/?api=1&query=The%20Print%20Shop%20Collingwood&query_place_id=ChIJHxYPoP17KogRkQ2E64qxoZU","areaServed":AREAS.map(a=>({"@type":"City","name":a})),"knowsAbout":["Commercial printing","Digital printing","Business card printing","Brochure printing","Flyer printing","Booklet printing and binding","Label printing","Carbonless forms","Bindery and finishing","Graphic design for print"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Printing services","itemListElement":PRODUCTS.map(p=>({"@type":"Offer","itemOffered":{"@type":"Service","name":p[1]+" printing","url":BASE+"/printing/"+p[0]+"/"}})).concat(SERVICES.map(x=>({"@type":"Offer","itemOffered":{"@type":"Service","name":x[1],"url":BASE+"/services/"+x[0]+"/"}})))},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],...(HOLIDAY?{"specialOpeningHoursSpecification":HOLIDAY.schema}:{}),"slogan":"Good service at a fair price."}; }
 const crumb = trail => ({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":trail.map((t,i)=>({"@type":"ListItem","position":i+1,"name":t[0],...(t[1]?{"item":BASE+t[1]}:{})}))});
 const faqpage = items => ({"@context":"https://schema.org","@type":"FAQPage","mainEntity":items.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))});
 const productSchema = (n,d,u) => ({"@context":"https://schema.org","@type":"Product","name":n,"description":d,"url":BASE+u,"category":"Printing","brand":{"@type":"Brand","name":"The Print Shop (Collingwood) Ltd."},"offers":{"@type":"Offer","availability":"https://schema.org/InStock","priceCurrency":"CAD","seller":{"@id":BASE+"/#business"},"areaServed":"Collingwood, Ontario"}});
@@ -272,6 +319,7 @@ ${reviewStrip()}
           <span class="nw">26 Ronell Crescent,</span> <span class="nw">Collingwood, Ontario&nbsp; L9Y&nbsp;4J7</span><br>
           <a href="tel:${TEL}">${PHONE}</a><span class="sep" aria-hidden="true">·</span><a href="mailto:${EMAIL}">${EMAIL}</a>
         </address>
+        <p class="serving">Printing for Collingwood, The Blue Mountains, Wasaga Beach, Thornbury, Meaford, Stayner and Creemore. <a href="${L(root,'areas/')}">Areas we serve</a></p>
       </div>
       <nav class="fnav" aria-label="Footer">
         <a href="${L(root,'printing/')}">Products</a>
@@ -484,14 +532,14 @@ function buildHome(){
         <p>${s[3][0][1]}</p>
         <span class="more">Learn more</span>
       </a>`).join("\n");
-  let h = head(root,"The Print Shop (Collingwood) Ltd. — Local printing, done well","Your local print shop in Collingwood, Ontario since 1980. Brochures, business cards, flyers, booklets and more — good service at a fair price.",BASE+"/",[localbusiness(),crumb([["Home","/"]])]);
+  let h = head(root,"Printing in Collingwood, Ontario | The Print Shop (Collingwood) Ltd.","Collingwood print shop since 1980. Business cards, flyers, brochures, booklets, labels and forms, printed locally for southern Georgian Bay. Free quotes.",BASE+"/",[localbusiness(),crumb([["Home","/"]]),faqpage(HOME_FAQ)]);
   h += header(root);
   h += `
 <main id="main">
 <div class="hero">
   <div class="sheet">
     <span class="crop-b" aria-hidden="true"></span>
-    <p class="kicker">SINCE 1980</p>
+    <p class="kicker">COLLINGWOOD PRINT SHOP · SINCE 1980</p>
     <h1 class="display">Great printing, <em>done right</em> in Collingwood.</h1>
     <p class="lede">Brochures, business cards, flyers, booklets and more, priced fairly and ready when you need them. Bring us your file or your idea, and we'll take it from there.</p>
     <div class="cta">
@@ -542,6 +590,16 @@ ${svc}
     </div>
   </div>
 </section>
+<section class="areas-band" id="areas">
+  <div class="wrap">
+    <p class="eyebrow">AREAS WE SERVE</p>
+    <h2 class="h-sec">Collingwood's print shop, and the towns around it.</h2>
+    <p class="lead">Businesses across southern Georgian Bay order from us. Request a quote and send files online, then pick up in Collingwood.</p>
+    <div class="area-links">
+${TOWNS.map(t=>`      <a href="${L(root,"areas/"+t.slug+"/")}">Printing in ${t.name}</a>`).join("\n")}
+    </div>
+  </div>
+</section>${faqHtml(HOME_FAQ)}
 <section style="background:var(--paper-2);border-top:1px solid var(--rule)">
   <div class="wrap" style="text-align:center">
     <h2 class="h-sec" style="margin:0 auto">Ready to price your next job?</h2>
@@ -562,7 +620,7 @@ function buildProductsIndex(){
         <span class="desc">${p[2]}</span>
         <span class="go">View &amp; quote</span>
       </a>`).join("\n");
-  let h = head(root,"Products — The Print Shop (Collingwood) Ltd.","Everything we print in Collingwood: business cards, brochures, flyers, postcards, booklets, labels and more.",BASE+"/printing/",[crumb([["Home","/"],["Products","/printing/"]])]);
+  let h = head(root,"Printing Products in Collingwood | The Print Shop (Collingwood) Ltd.","Everything we print in Collingwood: business cards, brochures, flyers, postcards, booklets, labels and more.",BASE+"/printing/",[crumb([["Home","/"],["Products","/printing/"]])]);
   h += header(root);
   h += `
 <main id="main">
@@ -600,7 +658,7 @@ function buildProduct(p){
   const u="/printing/"+slug+"/";
   const extra=[productSchema(name,`${name} printed in Collingwood. ${lede} Request a fair quote from The Print Shop.`,u),crumb([["Home","/"],["Products","/printing/"],[name,u]])];
   const faq=FAQ[slug]; if(faq) extra.push(faqpage(faq));
-  let h = head(root,`${name} — The Print Shop (Collingwood) Ltd.`,`${name} printed in Collingwood. ${lede} Request a fair quote from The Print Shop.`,BASE+u,extra);
+  let h = head(root,`${name} | Printing in Collingwood, ON | The Print Shop`,`${name} printed in Collingwood. ${lede} Request a fair quote from The Print Shop.`,BASE+u,extra);
   h += header(root);
   h += `
 <main id="main">
@@ -652,7 +710,7 @@ function buildServicesIndex(){
         <p>${s[3][0][1]}</p>
         <span class="more">Learn more</span>
       </a>`).join("\n");
-  let h = head(root,"Services — The Print Shop (Collingwood) Ltd.","A full-service printer in Collingwood: bindery and finishing, graphic design, booklet binding, printing and copying.",BASE+"/services/",[crumb([["Home","/"],["Services","/services/"]])]);
+  let h = head(root,"Printing Services in Collingwood | The Print Shop (Collingwood) Ltd.","A full-service printer in Collingwood: bindery and finishing, graphic design, booklet binding, printing and copying.",BASE+"/services/",[crumb([["Home","/"],["Services","/services/"]])]);
   h += header(root);
   h += `
 <main id="main">
@@ -683,7 +741,7 @@ function buildService(s){
   const u="/services/"+slug+"/";
   const extra=[serviceSchema(name,lede,u),crumb([["Home","/"],["Services","/services/"],[name,u]])];
   const faq=FAQ[slug]; if(faq) extra.push(faqpage(faq));
-  let h = head(root,`${name} — The Print Shop (Collingwood) Ltd.`,`${name} at The Print Shop in Collingwood. ${lede}`,BASE+u,extra);
+  let h = head(root,`${name} in Collingwood, ON | The Print Shop`,`${name} at The Print Shop in Collingwood. ${lede}`,BASE+u,extra);
   h += header(root);
   h += `
 <main id="main">
@@ -720,7 +778,7 @@ ${chipsHtml}
 
 function buildAbout(){
   const root="../../";
-  let h = head(root,"About Us — The Print Shop (Collingwood) Ltd.","Printing in Collingwood since 1980, on the principle of good service at a fair price.",BASE+"/feature/about-us/",[crumb([["Home","/"],["About Us","/feature/about-us/"]])]);
+  let h = head(root,"About Our Collingwood Print Shop | The Print Shop (Collingwood) Ltd.","Printing in Collingwood since 1980, on the principle of good service at a fair price.",BASE+"/feature/about-us/",[crumb([["Home","/"],["About Us","/feature/about-us/"]])]);
   h += header(root);
   h += `
 <main id="main">
@@ -749,6 +807,101 @@ function buildAbout(){
 </main>`;
   h += footer(root) + MODAL + NAVJS + "\n</body></html>";
   write("feature/about-us/index.html", h);
+}
+
+
+// ---------------------------------------------------------------- areas we serve
+function buildAreasIndex(){
+  const root="../";
+  const cards = [["Collingwood","",`Our home. The shop is at 26 Ronell Crescent, open Monday to Friday, 8:00 am to 5:00 pm.`]].concat(TOWNS.map(t=>[t.name,"areas/"+t.slug+"/",`${t.drive.charAt(0).toUpperCase()+t.drive.slice(1)} from the shop. ${t.lede.split(",")[0].replace(/^Printing for /,"For ")}.`]));
+  const rows = cards.map(([n,u,d])=>`      <a class="svc" href="${L(root,u)}">
+        <h3>${n}</h3>
+        <p>${d}</p>
+        <span class="more">${u?"Printing in "+n:"Visit the shop"}</span>
+      </a>`).join("\n");
+  const u="/areas/";
+  let h = head(root,"Areas We Serve | Printing Near Collingwood | The Print Shop","The Print Shop in Collingwood prints for businesses across southern Georgian Bay: The Blue Mountains, Wasaga Beach, Thornbury, Meaford, Stayner and Creemore.",BASE+u,[crumb([["Home","/"],["Areas we serve",u]])]);
+  h += header(root);
+  h += `
+<main id="main">
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="${L(root,'')}">Home</a><span class="s">/</span>Areas we serve</div>
+    <h1>Printing for Collingwood and the towns around it</h1>
+    <p>One local print shop for southern Georgian Bay. Request a quote and send your files online, then pick up in Collingwood or ask about delivery.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="svc-grid">
+${rows}
+    </div>
+  </div>
+</section>
+</main>`;
+  h += footer(root) + MODAL + NAVJS + "\n</body></html>";
+  write("areas/index.html", h);
+}
+
+function buildTown(t){
+  const root="../../";
+  const u="/areas/"+t.slug+"/";
+  const picks = t.picks.map(sl=>PRODUCTS.find(p=>p[0]===sl)).filter(Boolean);
+  const pickHtml = picks.map(p=>`        <li><a href="${L(root,"printing/"+p[0]+"/")}">${p[1]}</a> — ${p[2]}</li>`).join("\n");
+  const others = TOWNS.filter(x=>x.slug!==t.slug).map(x=>`      <a href="${L(root,"areas/"+x.slug+"/")}">${x.name}</a>`).join("\n");
+  const desc = t.lede;
+  const svc = {"@context":"https://schema.org","@type":"Service","name":`Printing services in ${t.name}`,"serviceType":"Commercial printing","description":desc,"url":BASE+u,"provider":{"@id":BASE+"/#business"},"areaServed":{"@type":"City","name":t.name}};
+  let h = head(root,`Printing in ${t.name}, ON | The Print Shop (Collingwood) Ltd.`,desc,BASE+u,[svc,crumb([["Home","/"],["Areas we serve","/areas/"],[t.name,u]]),faqpage(t.faq)]);
+  h += header(root);
+  h += `
+<main id="main">
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="${L(root,'')}">Home</a><span class="s">/</span><a href="${L(root,'areas/')}">Areas we serve</a><span class="s">/</span>${t.name}</div>
+    <h1>Printing for ${t.name}</h1>
+    <p>${t.lede}</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="detail">
+      <div class="body">
+      <h2>A local print shop, ${t.drive} away</h2>
+      <p>${t.local}</p>
+      <h2>What ${t.short} businesses print with us</h2>
+      <ul class="area-picks">
+${pickHtml}
+      </ul>
+      <p>That's a start. See <a href="${L(root,'printing/')}">everything we print</a> and our <a href="${L(root,'services/')}">bindery, finishing and design services</a>.</p>
+      <h2>How ordering works from ${t.short}</h2>
+      <p><b>1. Get a price.</b> <a href="${L(root,'printing/custom-printing/')}">Request a free estimate</a> or call ${PHONE}. We usually reply the same business day.</p>
+      <p><b>2. Send your files.</b> Upload them on our <a href="${L(root,'send-a-file/')}">Send a file</a> page, up to 500 MB each. You'll get a confirmation email when they arrive.</p>
+      <p><b>3. Pick it up.</b> Collect your order at 26 Ronell Crescent in Collingwood, Monday to Friday, 8:00 am to 5:00 pm, or ask about delivery.</p>
+      </div>
+      <aside class="side">
+        <h3>Get a quote</h3>
+        <p>Tell us what you need printed and we'll price it fairly, usually the same day.</p>
+        <a class="btn solid" href="${L(root,'printing/custom-printing/')}">Request a quote</a>
+        <a class="btn ghost" href="tel:${TEL}">Call ${PHONE}</a>
+        <ul class="opts">
+        <li>Shop<span>26 Ronell Cres, Collingwood</span></li>
+        <li>Hours<span>Mon–Fri, 8 am – 5 pm</span></li>
+        <li>From ${t.short}<span>${t.drive}</span></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="rail" style="margin-top:56px;padding-top:34px">
+      <h2>Other areas we serve</h2>
+      <div class="row">
+      <a href="${L(root,'')}">Collingwood</a>
+${others}
+      </div>
+    </div>
+  </div>
+</section>${faqHtml(t.faq)}
+</main>`;
+  h += footer(root) + MODAL + NAVJS + "\n</body></html>";
+  write(`areas/${t.slug}/index.html`, h);
 }
 
 // ---------------------------------------------------------------- legal
@@ -859,7 +1012,7 @@ function build404(){
 function buildContact(){
   const root="../";
   const mapq="26+Ronell+Crescent+Collingwood+Ontario+L9Y+4J7";
-  let h = head(root,"Contact — The Print Shop (Collingwood) Ltd.","Visit or call The Print Shop at 26 Ronell Crescent, Collingwood, Ontario. Phone 705 445 2880.",BASE+"/contact-us/",[crumb([["Home","/"],["Contact","/contact-us/"]])]);
+  let h = head(root,"Contact Our Collingwood Print Shop | The Print Shop (Collingwood) Ltd.","Visit or call The Print Shop at 26 Ronell Crescent, Collingwood, Ontario. Phone 705 445 2880.",BASE+"/contact-us/",[crumb([["Home","/"],["Contact","/contact-us/"]])]);
   h += header(root);
   h += `
 <main id="main">
@@ -908,7 +1061,7 @@ function buildContact(){
 function buildQuote(){
   const root="../../";
   const opts = PRODUCTS.map(p=>`<option value="${p[1]}">${p[1]}</option>`).join("");
-  let h = head(root,"Request a Quote — The Print Shop (Collingwood) Ltd.","Request a free printing estimate from The Print Shop in Collingwood. Tell us your product, quantity and finish.",BASE+"/printing/custom-printing/",[crumb([["Home","/"],["Products","/printing/"],["Request a quote","/printing/custom-printing/"]])]);
+  let h = head(root,"Printing Quote in Collingwood | The Print Shop (Collingwood) Ltd.","Request a free printing estimate from The Print Shop in Collingwood. Tell us your product, quantity and finish.",BASE+"/printing/custom-printing/",[crumb([["Home","/"],["Products","/printing/"],["Request a quote","/printing/custom-printing/"]])]);
   h += header(root);
   h += `
 <main id="main">
@@ -1163,14 +1316,15 @@ function buildSendFile(){
 function aux(){
   const pages=["index.html","printing/index.html","services/index.html","feature/about-us/index.html","contact-us/index.html","printing/custom-printing/index.html","send-a-file/index.html","terms/index.html","privacy/index.html"]
     .concat(PRODUCTS.map(p=>`printing/${p[0]}/index.html`))
-    .concat(SERVICES.map(s=>`services/${s[0]}/index.html`));
+    .concat(SERVICES.map(s=>`services/${s[0]}/index.html`))
+    .concat(["areas/index.html"]).concat(TOWNS.map(t=>`areas/${t.slug}/index.html`));
   const locs=[...new Set(pages.map(p=>BASE+urlFor(p)))].sort();
   let sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
-  for(const u of locs){ const pr = u===BASE+"/"?"1.0":((u.includes("/printing/")||u.includes("/services/"))?"0.8":"0.6"); sm.push(`  <url><loc>${u}</loc><changefreq>monthly</changefreq><priority>${pr}</priority></url>`); }
+  for(const u of locs){ const pr = u===BASE+"/"?"1.0":((u.includes("/printing/")||u.includes("/services/")||u.includes("/areas/"))?"0.8":"0.6"); sm.push(`  <url><loc>${u}</loc><changefreq>monthly</changefreq><priority>${pr}</priority></url>`); }
   sm.push("</urlset>");
   write("sitemap.xml", sm.join("\n"));
   write("robots.txt", `User-agent: *\nAllow: /\n\n# Answer engines welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-  write("llms.txt", `# The Print Shop (Collingwood) Ltd.\n\n> Local, full-service print shop in Collingwood, Ontario, serving the Georgian Bay area since 1980. Good service at a fair price.\n\n## About\nThe Print Shop (Collingwood) Ltd. is a full-service printer in Collingwood, Ontario. Family-run reputation since 1980. Most design, printing, bindery and finishing is done in the shop, with a network of trusted print partners for specialty jobs. Customers deal with one local shop from quote to pickup.\n\n## Contact\n- Phone: 705 445 2880\n- Address: 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, Canada\n- Hours: Monday to Friday, 8:00 am – 5:00 pm\n${HOLIDAY?"- Holiday hours: "+HOLIDAY.text.replace(/&nbsp;/g," ")+"\n":""}- Request a free estimate: ${BASE}/printing/custom-printing/\n- Send print files (up to 500 MB each): ${BASE}/send-a-file/\n\n## Areas served\n${AREAS.join(", ")}\n\n## Products\nBusiness cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels, carbonless (NCR) forms, and more. Full list: ${BASE}/printing/\n\n## Services\nBindery & finishing, graphic design, booklet binding, printing & copying. Full list: ${BASE}/services/\n\n## Why choose a local printer\nUnlike online printers shipped from away, The Print Shop offers real people who look after your job, local pickup with no shipping wait, in-house design help, and more than 45 years of local experience.\n`);
+  write("llms.txt", `# The Print Shop (Collingwood) Ltd.\n\n> Commercial printer and print shop in Collingwood, Ontario, serving southern Georgian Bay since 1980. Good service at a fair price.\n\n## About\nThe Print Shop (Collingwood) Ltd. is a full-service printer in Collingwood, Ontario. Family-run reputation since 1980. Most design, printing, bindery and finishing is done in the shop, with a network of trusted print partners for specialty jobs. Customers deal with one local shop from quote to pickup.\n\n## Contact\n- Phone: 705 445 2880\n- Address: 26 Ronell Crescent, Collingwood, Ontario L9Y 4J7, Canada\n- Hours: Monday to Friday, 8:00 am – 5:00 pm\n${HOLIDAY?"- Holiday hours: "+HOLIDAY.text.replace(/&nbsp;/g," ")+"\n":""}- Request a free estimate: ${BASE}/printing/custom-printing/\n- Send print files (up to 500 MB each): ${BASE}/send-a-file/\n\n## Areas served\n${AREAS.join(", ")}. Area pages: ${BASE}/areas/\n\n## Products\nBusiness cards, brochures, flyers, postcards, booklets, sell sheets, rack cards, door hangers, newsletters, envelopes, labels, carbonless (NCR) forms, and more. Full list: ${BASE}/printing/\n\n## Services\nBindery & finishing, graphic design, booklet binding, printing & copying. Full list: ${BASE}/services/\n\n## Why choose a local printer\nUnlike online printers shipped from away, The Print Shop offers real people who look after your job, local pickup with no shipping wait, in-house design help, and more than 45 years of local experience.\n`);
 }
 
 // ---------------------------------------------------------------- run
@@ -1197,6 +1351,8 @@ buildAbout();
 buildContact();
 buildQuote();
 buildSendFile();
+buildAreasIndex();
+TOWNS.forEach(buildTown);
 buildLegal("terms");
 buildLegal("privacy");
 build404();

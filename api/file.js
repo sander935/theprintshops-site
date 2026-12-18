@@ -9,7 +9,7 @@ const page = (title, body) => `<!doctype html><html lang="en-CA"><head><meta cha
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${title} — The Print Shop</title>
 <style>body{margin:0;font:18px/1.6 system-ui,sans-serif;background:#faf8f3;color:#1a1a1a}
-main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-size:28px;margin:0 0 12px}a{color:#e23a2e}</style></head>
+main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-size:28px;margin:0 0 12px}a{color:#cc2c22}</style></head>
 <body><main><h1>${title}</h1><p>${body}</p></main></body></html>`;
 
 async function handler(req, res) {
