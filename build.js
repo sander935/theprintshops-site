@@ -211,6 +211,19 @@ ${rows}
 </section>`;
 }
 
+// Google Analytics (GA4). Runs on the live domain only, so previews don't count as visits.
+// window.gtag also makes tpsLead() record each quote request as a generate_lead event.
+const GA_ID = "G-N8VE2GSYT1";
+const GA = `<script>
+if(location.hostname==='www.theprintshops.ca'){
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());
+  gtag('config','${GA_ID}',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);})();
+}
+</script>`;
+
 function head(root, title, desc, canonical, extraLd){
   return `<!DOCTYPE html>
 <html lang="en-CA">
@@ -232,6 +245,7 @@ ${metaBlock(canonical,title,desc,extraLd)}
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="stylesheet" href="${root}assets/style.css">
+${GA}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -907,6 +921,7 @@ ${others}
 // ---------------------------------------------------------------- legal
 // Plain-language terms and privacy notice. Owner to review before launch.
 const LEGAL_UPDATED = "November 2026";
+const PRIVACY_UPDATED = "December 2026";
 const LEGAL = {
   terms: {
     title: "Terms & Conditions",
@@ -953,8 +968,10 @@ const LEGAL = {
     <h2>Files you send us</h2>
     <p>Files you upload on our Send a file page are stored privately with Vercel, in Canada, and only our shop can open them. We get an email with a download link, and the files are deleted automatically after 60 days. If we need your artwork for reprints, we keep our own copy.</p>
     <h2>Cookies and browser storage</h2>
-    <p>This site doesn't set advertising or tracking cookies. To avoid showing you the estimate pop-up again and again, your browser stores a single setting (<code>tps_quote_seen</code>) that records when you last saw it. It contains no personal information and you can clear it at any time in your browser settings.</p>
+    <p>This site doesn't set advertising cookies. To avoid showing you the estimate pop-up again and again, your browser stores a single setting (<code>tps_quote_seen</code>) that records when you last saw it. It contains no personal information and you can clear it at any time in your browser settings.</p>
     <p>Your browser also keeps a note of how you found us, such as a Google search, an ad or a link in one of our emails, for up to 90 days. If you send us an estimate request, that note is included with it so we know which of our advertising works. We don't use it to follow you on other websites. Fonts are loaded from Google Fonts, which receives your IP address when the page loads.</p>
+    <h2>Website analytics</h2>
+    <p>We use Google Analytics to see how many people visit this site, which pages they open, how they found us and when an estimate request is sent. It sets first-party cookies and gives Google details such as your browser, device type and approximate location. We don't send it your name, contact details or files, and we don't use it for advertising. Google may process this data outside Canada. You can block it with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>.</p>
     <h2>How long we keep it</h2>
     <p>We keep job and customer records for as long as we need them to serve you and to meet tax and accounting requirements. Artwork may be kept so we can reprint your job; ask us any time if you want it deleted.</p>
     <h2>Your choices</h2>
@@ -979,7 +996,7 @@ function buildLegal(slug){
 </div>
 <section>
   <div class="wrap rich">${p.body}
-    <p style="margin-top:36px;color:var(--muted,#666);font-size:.9em">Last updated ${LEGAL_UPDATED}. Questions: <a href="mailto:${EMAIL}">${EMAIL}</a> · ${PHONE}</p>
+    <p style="margin-top:36px;color:var(--muted,#666);font-size:.9em">Last updated ${slug==="privacy"?PRIVACY_UPDATED:LEGAL_UPDATED}. Questions: <a href="mailto:${EMAIL}">${EMAIL}</a> · ${PHONE}</p>
   </div>
 </section>
 </main>`;
